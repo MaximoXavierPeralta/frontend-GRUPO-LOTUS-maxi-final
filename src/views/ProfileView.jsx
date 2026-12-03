@@ -124,12 +124,12 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
 
         {!isLoggedIn ? (
           /* LOGIN / REGISTRO */
-          <div className="p-6 sm:p-8 rounded-3xl bg-[#121422] border border-[#21263d] flex flex-col gap-5 shadow-xl">
-            <div className="flex items-center justify-center gap-6 border-b border-[#1b1f33] pb-3">
+          <div className="p-6 sm:p-8 rounded-3xl bg-kiroku-card border border-kiroku-border flex flex-col gap-5 shadow-xl">
+            <div className="flex items-center justify-center gap-6 border-b border-kiroku-border pb-3">
               <button
                 onClick={() => { setTab('login'); setErrorMsg(''); }}
                 className={`text-xs font-bold pb-2 transition-colors cursor-pointer ${
-                  tab === 'login' ? 'text-purple-400 border-b-2 border-purple-500' : 'text-slate-400 hover:text-white'
+                  tab === 'login' ? 'text-blue-400 border-b-2 border-blue-500' : 'text-slate-400 hover:text-white'
                 }`}
               >
                 Iniciar Sesión
@@ -137,7 +137,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
               <button
                 onClick={() => { setTab('registro'); setErrorMsg(''); }}
                 className={`text-xs font-bold pb-2 transition-colors cursor-pointer ${
-                  tab === 'registro' ? 'text-purple-400 border-b-2 border-purple-500' : 'text-slate-400 hover:text-white'
+                  tab === 'registro' ? 'text-blue-400 border-b-2 border-blue-500' : 'text-slate-400 hover:text-white'
                 }`}
               >
                 Registrarse
@@ -159,7 +159,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
                     value={nombre}
                     onChange={(e) => setNombre(e.target.value)}
                     placeholder="Tu nombre"
-                    className="bg-[#090a10] border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
+                    className="bg-kiroku-surface border border-kiroku-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
                   />
                 </div>
               )}
@@ -172,7 +172,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="correo@ejemplo.com"
-                  className="bg-[#090a10] border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
+                  className="bg-kiroku-surface border border-kiroku-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
                 />
               </div>
 
@@ -186,7 +186,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full bg-[#090a10] border border-[#23273e] rounded-xl pl-3 pr-9 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
+                    className="w-full bg-kiroku-surface border border-kiroku-border rounded-xl pl-3 pr-9 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
                   />
                   <button
                     type="button"
@@ -212,7 +212,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
           /* USUARIO LOGUEADO */
           <div className="flex flex-col gap-6">
             {/* Tarjeta de perfil centrada con avatar persistente */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-[#121422] border border-[#21263d] flex flex-col items-center text-center shadow-xl relative">
+            <div className="p-6 sm:p-8 rounded-3xl bg-kiroku-card border border-kiroku-border flex flex-col items-center text-center shadow-xl relative">
               {/* Badge Admin discreto solo si es ADMIN */}
               {user?.rol === 'ADMIN' && (
                 <div className="absolute top-5 right-5">
@@ -223,7 +223,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
               )}
 
               {/* Avatar: si tiene URL válida muestra la imagen, si no muestra iniciales */}
-              <div className="w-20 h-20 rounded-full bg-purple-900/80 border-2 border-purple-500/40 flex items-center justify-center text-xl font-bold text-purple-200 overflow-hidden shadow-lg">
+              <div className="w-20 h-20 rounded-full bg-blue-900/80 border-2 border-blue-500/40 flex items-center justify-center text-xl font-bold text-blue-200 overflow-hidden shadow-lg">
                 {user?.avatar && !avatarImgError ? (
                   <img
                     src={user.avatar}
@@ -248,24 +248,24 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
               <span className="text-xs font-semibold text-slate-400 text-center">Opciones de Cuenta</span>
 
               {/* Opción 1: Actualizar Perfil (Nombre) */}
-              <div className="rounded-2xl bg-[#121422] border border-[#21263d] overflow-hidden transition-all shadow-md">
+              <div className="rounded-2xl bg-kiroku-card border border-kiroku-border overflow-hidden transition-all shadow-md">
                 <button
                   type="button"
                   onClick={() => {
                     setAbrirActualizarNombre(prev => !prev);
                     setAbrirAgregarAvatar(false);
                   }}
-                  className="w-full p-4 flex items-center justify-between text-left text-xs font-semibold text-slate-200 hover:bg-[#181a2b] transition-colors cursor-pointer"
+                  className="w-full p-4 flex items-center justify-between text-left text-xs font-semibold text-slate-200 hover:bg-kiroku-card-hover transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
-                    <User className="w-4 h-4 text-purple-400" />
+                    <User className="w-4 h-4 text-blue-400" />
                     <span>Actualizar perfil</span>
                   </div>
                   {abrirActualizarNombre ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
                 </button>
 
                 {abrirActualizarNombre && (
-                  <form onSubmit={handleSaveNombre} className="p-4 pt-0 border-t border-[#1b1f33] flex flex-col gap-3 mt-3">
+                  <form onSubmit={handleSaveNombre} className="p-4 pt-0 border-t border-kiroku-border flex flex-col gap-3 mt-3">
                     <div className="flex flex-col gap-1.5 text-left">
                       <label className="text-[11px] text-slate-400">Nuevo nombre</label>
                       <input
@@ -274,7 +274,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
                         value={editNombre}
                         onChange={(e) => setEditNombre(e.target.value)}
                         placeholder="Ingresa tu nuevo nombre"
-                        className="bg-[#090a10] border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
+                        className="bg-kiroku-surface border border-kiroku-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
                       />
                     </div>
                     <div className="flex justify-end gap-2 pt-1">
@@ -298,24 +298,24 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
               </div>
 
               {/* Opción 2: Agregar o Cambiar Avatar */}
-              <div className="rounded-2xl bg-[#121422] border border-[#21263d] overflow-hidden transition-all shadow-md">
+              <div className="rounded-2xl bg-kiroku-card border border-kiroku-border overflow-hidden transition-all shadow-md">
                 <button
                   type="button"
                   onClick={() => {
                     setAbrirAgregarAvatar(prev => !prev);
                     setAbrirActualizarNombre(false);
                   }}
-                  className="w-full p-4 flex items-center justify-between text-left text-xs font-semibold text-slate-200 hover:bg-[#181a2b] transition-colors cursor-pointer"
+                  className="w-full p-4 flex items-center justify-between text-left text-xs font-semibold text-slate-200 hover:bg-kiroku-card-hover transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
-                    <Image className="w-4 h-4 text-purple-400" />
+                    <Image className="w-4 h-4 text-blue-400" />
                     <span>{user?.avatar ? 'Cambiar imagen de avatar' : 'Agregar avatar'}</span>
                   </div>
                   {abrirAgregarAvatar ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
                 </button>
 
                 {abrirAgregarAvatar && (
-                  <form onSubmit={handleSaveAvatar} className="p-4 pt-0 border-t border-[#1b1f33] flex flex-col gap-3 mt-3">
+                  <form onSubmit={handleSaveAvatar} className="p-4 pt-0 border-t border-kiroku-border flex flex-col gap-3 mt-3">
                     <div className="flex flex-col gap-1.5 text-left">
                       <label className="text-[11px] text-slate-400">URL de la imagen (debe comenzar con http:// o https://). Admite enlaces de Unsplash, Discord, GitHub o Gravatar.</label>
                       <input
@@ -324,15 +324,15 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
                         value={editAvatar}
                         onChange={(e) => setEditAvatar(e.target.value)}
                         placeholder="https://ejemplo.com/avatar.jpg"
-                        className="bg-[#090a10] border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
+                        className="bg-kiroku-surface border border-kiroku-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
                       />
                     </div>
                     {editAvatar.trim() && (
-                      <div className="flex items-center gap-3 p-2 rounded-xl bg-[#090a10] border border-[#1e2338]">
+                      <div className="flex items-center gap-3 p-2 rounded-xl bg-kiroku-surface border border-kiroku-border">
                         <img
                           src={editAvatar.trim()}
                           alt="Vista previa"
-                          className="w-9 h-9 rounded-full object-cover border border-purple-500/40"
+                          className="w-9 h-9 rounded-full object-cover border border-blue-500/40"
                           onError={(e) => { e.currentTarget.style.display = 'none'; }}
                         />
                         <span className="text-[11px] text-slate-400">Vista previa del avatar</span>

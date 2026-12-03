@@ -34,7 +34,7 @@ export default function AnimeDetailModal({
               src={anime.imagenPortada}
               alt={anime.titulo}
               referrerPolicy="no-referrer"
-              className="w-14 sm:w-16 h-20 sm:h-24 rounded-xl object-cover bg-[#090a10] shadow-md flex-shrink-0"
+              className="w-14 sm:w-16 h-20 sm:h-24 rounded-xl object-cover bg-kiroku-surface shadow-md flex-shrink-0"
               onError={(e) => {
                 e.currentTarget.src = "https://placehold.co/150x200/121422/a855f7?text=Sin+Portada";
               }}
@@ -55,7 +55,7 @@ export default function AnimeDetailModal({
 
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-[#1b1f33] hover:bg-[#282e4a] text-slate-400 hover:text-white flex items-center justify-center text-sm cursor-pointer flex-shrink-0 transition-colors"
+            className="w-8 h-8 rounded-full bg-kiroku-border hover:bg-kiroku-card-hover text-slate-400 hover:text-white flex items-center justify-center text-sm cursor-pointer flex-shrink-0 transition-colors"
             title="Cerrar ficha"
           >
             <X className="w-4 h-4" />
@@ -64,17 +64,17 @@ export default function AnimeDetailModal({
 
         {/* Ficha técnica resumida */}
         <div className="grid grid-cols-3 gap-2 text-center text-xs">
-          <div className="p-2 rounded-xl bg-[#090a10] border border-[#1e2338]">
+          <div className="p-2 rounded-xl bg-kiroku-surface border border-kiroku-border">
             <span className="text-[10px] text-slate-500 uppercase block">Episodios</span>
             <span className="font-bold text-white">
               {anime.totalEpisodios > 0 ? anime.totalEpisodios : 'Continuo'}
             </span>
           </div>
-          <div className="p-2 rounded-xl bg-[#090a10] border border-[#1e2338]">
+          <div className="p-2 rounded-xl bg-kiroku-surface border border-kiroku-border">
             <span className="text-[10px] text-slate-500 uppercase block">Estado</span>
-            <span className="font-bold text-purple-300 truncate block">{anime.estadoEmision}</span>
+            <span className="font-bold text-blue-300 truncate block">{anime.estadoEmision}</span>
           </div>
-          <div className="p-2 rounded-xl bg-[#090a10] border border-[#1e2338]">
+          <div className="p-2 rounded-xl bg-kiroku-surface border border-kiroku-border">
             <span className="text-[10px] text-slate-500 uppercase block">Año</span>
             <span className="font-bold text-white">{anime.anioEstreno || '—'}</span>
           </div>
@@ -92,25 +92,25 @@ export default function AnimeDetailModal({
         {/* Sinopsis */}
         <div>
           <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">Sinopsis</span>
-          <p className="text-xs text-slate-300 leading-relaxed bg-[#090a10] p-3 rounded-xl border border-[#1e2338]">
+          <p className="text-xs text-slate-300 leading-relaxed bg-kiroku-surface p-3 rounded-xl border border-kiroku-border">
             {anime.sinopsis || 'Sin sinopsis disponible.'}
           </p>
         </div>
 
         {/* Lista de reseñas comunitarias */}
-        <div className="flex flex-col gap-2 pt-2 border-t border-[#1b1f33]">
+        <div className="flex flex-col gap-2 pt-2 border-t border-kiroku-border">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
               Reseñas de la Comunidad
             </span>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] text-purple-400 font-semibold">{reviews.length} registradas</span>
+              <span className="text-[10px] text-blue-400 font-semibold">{reviews.length} registradas</span>
               <button
                 onClick={() => {
                   onClose();
                   onNavigateToReviews(anime._id);
                 }}
-                className="text-[10px] text-purple-300 hover:text-white font-bold flex items-center gap-1 bg-purple-900/50 hover:bg-purple-800/60 border border-purple-700/50 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+                className="text-[10px] text-blue-300 hover:text-white font-bold flex items-center gap-1 bg-blue-900/50 hover:bg-blue-800/60 border border-blue-700/50 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
                 title="Ir a publicar reseña para este anime"
               >
                 <MessageSquare className="w-3 h-3" />
@@ -134,8 +134,8 @@ export default function AnimeDetailModal({
                   key={r._id}
                   className={`p-3 rounded-xl text-xs transition-all flex flex-col gap-1.5 ${
                     esAdmin
-                      ? 'border-2 border-amber-400/80 bg-gradient-to-r from-amber-950/25 via-[#181512] to-[#121422] shadow-md shadow-amber-950/20'
-                      : 'border border-[#1e2338] bg-[#090a10]'
+                      ? 'border-2 border-amber-400/80 bg-gradient-to-r from-amber-950/25 via-kiroku-card to-kiroku-card shadow-md shadow-amber-950/20'
+                      : 'border border-kiroku-border bg-kiroku-surface'
                   }`}
                 >
                   <div className="flex items-center justify-between text-[11px]">
@@ -178,7 +178,7 @@ export default function AnimeDetailModal({
             })}
 
             {reviews.length === 0 && (
-              <p className="text-xs text-slate-500 text-center py-4 bg-[#090a10] rounded-xl border border-[#1e2338]">
+              <p className="text-xs text-slate-500 text-center py-4 bg-kiroku-surface rounded-xl border border-kiroku-border">
                 Aún no hay reseñas registradas para este anime. ¡Sé el primero en compartir tu opinión!
               </p>
             )}
@@ -186,7 +186,7 @@ export default function AnimeDetailModal({
         </div>
 
         {/* Acciones inferiores */}
-        <div className="flex items-center gap-3 pt-2 border-t border-[#1b1f33]">
+        <div className="flex items-center gap-3 pt-2 border-t border-kiroku-border">
           <Button
             variant={isAlreadyInLibrary ? 'success' : 'primary'}
             disabled={isAlreadyInLibrary}
@@ -202,7 +202,7 @@ export default function AnimeDetailModal({
           </Button>
           <button
             onClick={onClose}
-            className="px-4 sm:px-5 py-2.5 rounded-xl bg-[#1b1f33] hover:bg-[#282e4a] text-slate-300 text-xs font-medium transition-colors cursor-pointer"
+            className="px-4 sm:px-5 py-2.5 rounded-xl bg-kiroku-border hover:bg-kiroku-card-hover text-slate-300 text-xs font-medium transition-colors cursor-pointer"
           >
             Cerrar
           </button>

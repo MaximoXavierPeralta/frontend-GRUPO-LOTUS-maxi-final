@@ -43,7 +43,7 @@ export default function AnimeFormModal({
               value={animeForm.titulo}
               onChange={(e) => setAnimeForm({ ...animeForm, titulo: e.target.value })}
               placeholder="Ej: Death Note"
-              className="bg-[#090a10] border border-[#23273e] focus:border-purple-500 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none"
+              className="bg-kiroku-surface border border-kiroku-border focus:border-blue-500 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none"
             />
           </div>
 
@@ -51,7 +51,7 @@ export default function AnimeFormModal({
             <label className="text-xs font-semibold text-slate-300">
               Géneros ({animeForm.generos.length} seleccionados)
             </label>
-            <div className="p-3 rounded-xl bg-[#090a10] border border-[#23273e] max-h-36 overflow-y-auto flex flex-wrap gap-1.5">
+            <div className="p-3 rounded-xl bg-kiroku-surface border border-kiroku-border max-h-36 overflow-y-auto flex flex-wrap gap-1.5">
               {generos.map((g) => {
                 const isSelected = animeForm.generos.includes(g.nombre);
                 return (
@@ -61,8 +61,8 @@ export default function AnimeFormModal({
                     onClick={() => onToggleGenero(g.nombre)}
                     className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                       isSelected
-                        ? 'bg-purple-600 text-white font-bold'
-                        : 'bg-[#181a2b] text-slate-400 hover:text-white'
+                        ? 'bg-blue-600 text-white font-bold'
+                        : 'bg-kiroku-card-hover text-slate-400 hover:text-white'
                     }`}
                   >
                     {isSelected && '✓ '}
@@ -82,7 +82,7 @@ export default function AnimeFormModal({
                 required
                 value={animeForm.totalEpisodios}
                 onChange={(e) => setAnimeForm({ ...animeForm, totalEpisodios: e.target.value })}
-                className="bg-[#090a10] border border-[#23273e] rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none"
+                className="bg-kiroku-surface border border-kiroku-border rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none"
               />
             </div>
 
@@ -91,7 +91,7 @@ export default function AnimeFormModal({
               <select
                 value={animeForm.estadoEmision}
                 onChange={(e) => setAnimeForm({ ...animeForm, estadoEmision: e.target.value })}
-                className="bg-[#090a10] border border-[#23273e] rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none"
+                className="bg-kiroku-surface border border-kiroku-border rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none"
               >
                 <option value="Finalizado">Finalizado</option>
                 <option value="En emisión">En emisión</option>
@@ -107,7 +107,7 @@ export default function AnimeFormModal({
               required
               value={animeForm.imagenPortada}
               onChange={(e) => setAnimeForm({ ...animeForm, imagenPortada: e.target.value })}
-              className="bg-[#090a10] border border-[#23273e] rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none"
+              className="bg-kiroku-surface border border-kiroku-border rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none"
             />
           </div>
 
@@ -118,7 +118,7 @@ export default function AnimeFormModal({
               rows="3"
               value={animeForm.sinopsis}
               onChange={(e) => setAnimeForm({ ...animeForm, sinopsis: e.target.value })}
-              className="bg-[#090a10] border border-[#23273e] rounded-xl p-3 text-xs text-white focus:outline-none resize-none"
+              className="bg-kiroku-surface border border-kiroku-border rounded-xl p-3 text-xs text-white focus:outline-none resize-none"
             />
           </div>
 

@@ -152,7 +152,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
       </div>
 
       {/* Select Anime to inspect */}
-      <div className="p-5 rounded-3xl bg-[#121422] border border-[#21263d] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-5 rounded-3xl bg-kiroku-card border border-kiroku-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
           <label className="text-xs font-bold text-white">Seleccionar Anime para ver o publicar reseñas:</label>
           <span className="text-[11px] text-slate-400">Elige un título de la lista</span>
@@ -161,7 +161,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
         <select
           value={selectedAnimeId}
           onChange={(e) => setSelectedAnimeId(e.target.value)}
-          className="bg-[#090a10] border border-[#23273e] text-xs font-semibold text-white rounded-xl px-4 py-2.5 focus:outline-none focus:border-purple-500 w-full sm:w-80"
+          className="bg-kiroku-surface border border-kiroku-border text-xs font-semibold text-white rounded-xl px-4 py-2.5 focus:outline-none focus:border-blue-500 w-full sm:w-80"
         >
           {animes.map((a) => (
             <option key={a._id} value={a._id}>
@@ -173,10 +173,10 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left: Create Review Form */}
-        <div className="lg:col-span-5 p-6 rounded-3xl bg-[#121422] border border-[#21263d] flex flex-col gap-4">
-          <div className="flex items-center justify-between border-b border-[#1b1f33] pb-3">
+        <div className="lg:col-span-5 p-6 rounded-3xl bg-kiroku-card border border-kiroku-border flex flex-col gap-4">
+          <div className="flex items-center justify-between border-b border-kiroku-border pb-3">
             <h2 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-              <MessageSquare className="w-4 h-4 text-purple-400" />
+              <MessageSquare className="w-4 h-4 text-blue-400" />
               <span>Escribir Reseña</span>
             </h2>
             <span className="text-[10px] text-slate-500 font-medium">1 reseña por usuario</span>
@@ -204,7 +204,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                 max="10"
                 value={calificacion}
                 onChange={(e) => setCalificacion(e.target.value)}
-                className="w-full accent-purple-500 cursor-pointer"
+                className="w-full accent-blue-500 cursor-pointer"
               />
             </div>
 
@@ -218,7 +218,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                 value={texto}
                 onChange={(e) => setTexto(e.target.value)}
                 placeholder="Escribe tu análisis sobre la animación, trama y desarrollo (máx 2000 car)..."
-                className="bg-[#090a10] border border-[#23273e] rounded-xl p-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 resize-none"
+                className="bg-kiroku-surface border border-kiroku-border rounded-xl p-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 resize-none"
               />
             </div>
 
@@ -228,7 +228,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                 type="checkbox"
                 checked={spoiler}
                 onChange={(e) => setSpoiler(e.target.checked)}
-                className="rounded bg-[#090a10] border-slate-700 text-purple-600 focus:ring-0"
+                className="rounded bg-kiroku-surface border-slate-700 text-blue-600 focus:ring-0"
               />
               <span>Advertir que esta reseña contiene spoilers</span>
             </label>
@@ -246,20 +246,20 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
 
         {/* Right: Reviews List */}
         <div className="lg:col-span-7 flex flex-col gap-4">
-          <div className="flex items-center justify-between border-b border-[#1b1f33] pb-2">
+          <div className="flex items-center justify-between border-b border-kiroku-border pb-2">
             <h2 className="text-xs font-bold text-white uppercase tracking-wider">
               Reseñas registradas ({reviews.length})
             </h2>
             <div className="flex items-center gap-3">
               {loadingReviews && (
-                <span className="text-[11px] text-purple-400 font-medium">Cargando opiniones...</span>
+                <span className="text-[11px] text-blue-400 font-medium">Cargando opiniones...</span>
               )}
               <label className="flex items-center gap-1.5 text-[11px] text-slate-400 cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={hideSpoilers}
                   onChange={(e) => setHideSpoilers(e.target.checked)}
-                  className="rounded bg-[#090a10] border-slate-700 text-purple-600 focus:ring-0"
+                  className="rounded bg-kiroku-surface border-slate-700 text-blue-600 focus:ring-0"
                 />
                 <span>Ocultar spoilers</span>
               </label>
@@ -291,8 +291,8 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                   key={rev._id}
                   className={`p-4 rounded-2xl transition-all flex flex-col justify-between gap-3 ${
                     esAdmin
-                      ? 'border-2 border-amber-400/80 bg-gradient-to-r from-amber-950/30 via-[#181512] to-[#121422] shadow-lg shadow-amber-950/30'
-                      : 'border border-[#21263d] bg-[#121422]'
+                      ? 'border-2 border-amber-400/80 bg-gradient-to-r from-amber-950/30 via-kiroku-card to-kiroku-card shadow-lg shadow-amber-950/30'
+                      : 'border border-kiroku-border bg-kiroku-card'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -325,7 +325,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                       <div className={`px-2 py-0.5 rounded-md text-xs font-bold ${
                         esAdmin
                           ? 'bg-amber-400/20 border border-amber-400/50 font-extrabold'
-                          : 'bg-[#252818] border border-[#484e27]'
+                          : 'bg-kiroku-card-hover border border-kiroku-border-light'
                       }`}>
                         <RatingDisplay
                           value={rev.calificacion}
@@ -338,7 +338,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                           {esAutor && (
                             <button
                               onClick={() => handleStartEdit(rev)}
-                              className="p-1 rounded text-slate-400 hover:text-purple-300 transition-colors cursor-pointer"
+                              className="p-1 rounded text-slate-400 hover:text-blue-300 transition-colors cursor-pointer"
                               title="Editar mi reseña"
                             >
                               <Edit className="w-3.5 h-3.5" />
@@ -360,7 +360,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
 
                   {/* Edit Form or Display Text */}
                   {isEditingThis ? (
-                    <form onSubmit={handleSaveEdit} className="flex flex-col gap-3 pt-2 border-t border-[#1b1f33]">
+                    <form onSubmit={handleSaveEdit} className="flex flex-col gap-3 pt-2 border-t border-kiroku-border">
                       <div className="flex items-center justify-between text-xs">
                         <span className="text-slate-300">Modificar Calificación:</span>
                         <RatingDisplay
@@ -375,7 +375,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                         max="10"
                         value={editCalificacion}
                         onChange={(e) => setEditCalificacion(e.target.value)}
-                        className="w-full accent-purple-500"
+                        className="w-full accent-blue-500"
                       />
 
                       <textarea
@@ -384,7 +384,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                         maxLength={2000}
                         value={editTexto}
                         onChange={(e) => setEditTexto(e.target.value)}
-                        className="bg-[#090a10] border border-[#23273e] rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-purple-500 resize-none"
+                        className="bg-kiroku-surface border border-kiroku-border rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-blue-500 resize-none"
                       />
 
                       <label className="flex items-center gap-2 text-xs text-slate-300">
@@ -392,7 +392,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                           type="checkbox"
                           checked={editSpoiler}
                           onChange={(e) => setEditSpoiler(e.target.checked)}
-                          className="rounded bg-[#090a10]"
+                          className="rounded bg-kiroku-surface"
                         />
                         <span>Contiene spoilers</span>
                       </label>
@@ -417,12 +417,12 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                   ) : (
                     <>
                       {spoilerOculto ? (
-                        <div className="flex flex-col items-start gap-2 rounded-xl bg-[#090a10] border border-rose-900/40 p-3">
+                        <div className="flex flex-col items-start gap-2 rounded-xl bg-kiroku-surface border border-rose-900/40 p-3">
                           <p className="text-xs text-rose-300">Esta reseña contiene spoilers.</p>
                           <button
                             type="button"
                             onClick={() => handleRevealSpoiler(rev._id)}
-                            className="text-xs font-semibold text-purple-300 hover:text-purple-200 cursor-pointer"
+                            className="text-xs font-semibold text-blue-300 hover:text-blue-200 cursor-pointer"
                           >
                             Mostrar reseña
                           </button>
@@ -451,7 +451,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
             })}
 
             {reviews.length === 0 && !loadingReviews && (
-              <div className="p-8 text-center rounded-2xl bg-[#121422] border border-[#21263d] text-slate-500 text-xs">
+              <div className="p-8 text-center rounded-2xl bg-kiroku-card border border-kiroku-border text-slate-500 text-xs">
                 Este anime aún no tiene opiniones publicadas. ¡Sé el primero en calificarlo!
               </div>
             )}

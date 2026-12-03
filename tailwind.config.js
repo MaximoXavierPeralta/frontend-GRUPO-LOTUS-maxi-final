@@ -9,17 +9,18 @@ export default {
     extend: {
       colors: {
         kiroku: {
-          bg: '#0a0b12',
-          sidebar: '#07080d',
-          card: '#121420',
-          'card-hover': '#181b2c',
-          border: '#1e2235',
-          'border-light': '#2a2f48',
-          purple: {
-            DEFAULT: '#7c3aed',
-            light: '#9061f9',
-            dark: '#5b21b6',
-            glow: 'rgba(124, 58, 237, 0.25)',
+          bg: '#07111f',
+          sidebar: '#091629',
+          surface: '#0b1728',
+          card: '#10213a',
+          'card-hover': '#18304d',
+          border: '#1e3858',
+          'border-light': '#315578',
+          blue: {
+            DEFAULT: '#3b82f6',
+            light: '#60a5fa',
+            dark: '#1d4ed8',
+            glow: 'rgba(59, 130, 246, 0.25)',
           },
           lime: '#a3e635',
           gold: '#facc15',

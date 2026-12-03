@@ -296,7 +296,7 @@ export default function AdminView({ onShowToast }) {
       {/* ========================================================= */}
       {/* HEADER EDITORIAL / MINIMALISTA                            */}
       {/* ========================================================= */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#1b1f33] pb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-kiroku-border pb-6">
         <div>
           <div className="flex items-center gap-2 mb-2">
             <span className="w-2 h-2 rounded-full bg-amber-400" />
@@ -313,12 +313,12 @@ export default function AdminView({ onShowToast }) {
         </div>
 
         {/* Segmented Control de pestañas elegante */}
-        <div className="flex items-center p-1 rounded-xl bg-[#11131f] border border-[#1e2338]">
+        <div className="flex items-center p-1 rounded-xl bg-kiroku-card border border-kiroku-border">
           <button
             onClick={() => { setActiveTab('catalogo'); cargarAnimes(); }}
             className={`px-4 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer ${
               activeTab === 'catalogo'
-                ? 'bg-[#1e2238] text-white shadow-sm'
+                ? 'bg-kiroku-card-hover text-white shadow-sm'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -340,7 +340,7 @@ export default function AdminView({ onShowToast }) {
             onClick={() => { setActiveTab('usuarios'); cargarUsuarios(); }}
             className={`px-4 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer ${
               activeTab === 'usuarios'
-                ? 'bg-[#1e2238] text-white shadow-sm'
+                ? 'bg-kiroku-card-hover text-white shadow-sm'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -355,7 +355,7 @@ export default function AdminView({ onShowToast }) {
       {activeTab === 'generos' && (
         <div className="flex flex-col gap-6">
           {/* Formulario limpio para dar de alta géneros */}
-          <div className="p-6 rounded-2xl bg-[#11131f] border border-[#1e2338] flex flex-col gap-4">
+          <div className="p-6 rounded-2xl bg-kiroku-card border border-kiroku-border flex flex-col gap-4">
             <div>
               <h2 className="text-sm font-bold text-white">Nuevo Género</h2>
               <p className="text-xs text-slate-400 mt-0.5">
@@ -370,7 +370,7 @@ export default function AdminView({ onShowToast }) {
                 value={nuevoGeneroNombre}
                 onChange={(e) => setNuevoGeneroNombre(e.target.value)}
                 placeholder="Nombre oficial (ej: Isekai, Cyberpunk, Mecha)..."
-                className="bg-[#090a10] border border-[#23273e] focus:border-amber-400 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none flex-1 min-w-[260px] transition-colors"
+                className="bg-kiroku-surface border border-kiroku-border focus:border-blue-500 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none flex-1 min-w-[260px] transition-colors"
               />
               <Button
                 variant="warning"
@@ -390,8 +390,8 @@ export default function AdminView({ onShowToast }) {
           </div>
 
           {/* Lista de géneros con diseño editorial */}
-          <div className="rounded-2xl bg-[#11131f] border border-[#1e2338] overflow-hidden">
-            <div className="px-6 py-4 border-b border-[#1e2338] flex items-center justify-between">
+          <div className="rounded-2xl bg-kiroku-card border border-kiroku-border overflow-hidden">
+            <div className="px-6 py-4 border-b border-kiroku-border flex items-center justify-between">
               <span className="text-xs font-semibold text-slate-300">
                 Géneros registrados ({generos.length})
               </span>
@@ -404,7 +404,7 @@ export default function AdminView({ onShowToast }) {
               </button>
             </div>
 
-            <div className="divide-y divide-[#1e2338]">
+            <div className="divide-y divide-kiroku-border">
               {generos.map((g) => (
                 <div key={g._id} className="px-6 py-3.5 flex items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors">
                   {generoEnEdicion?._id === g._id ? (
@@ -413,7 +413,7 @@ export default function AdminView({ onShowToast }) {
                         type="text"
                         value={nombreEditado}
                         onChange={(e) => setNombreEditado(e.target.value)}
-                        className="bg-[#090a10] border border-amber-400 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none w-full"
+                        className="bg-kiroku-surface border border-amber-400 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none w-full"
                         autoFocus
                       />
                       <button
@@ -425,7 +425,7 @@ export default function AdminView({ onShowToast }) {
                       </button>
                       <button
                         onClick={() => setGeneroEnEdicion(null)}
-                        className="p-1.5 rounded-lg bg-[#1e2338] text-slate-300 hover:text-white cursor-pointer"
+                        className="p-1.5 rounded-lg bg-kiroku-border text-slate-300 hover:text-white cursor-pointer"
                         title="Cancelar"
                       >
                         <X className="w-3.5 h-3.5" />
@@ -445,7 +445,7 @@ export default function AdminView({ onShowToast }) {
                         setNombreEditado(g.nombre);
                         setErrorGenero('');
                       }}
-                      className="px-3 py-1.5 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-[#1e2338] transition-colors cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-kiroku-border transition-colors cursor-pointer"
                     >
                       Renombrar
                     </button>
@@ -477,7 +477,7 @@ export default function AdminView({ onShowToast }) {
       {activeTab === 'catalogo' && (
         <div className="flex flex-col gap-6">
           {/* Barra de herramientas superior */}
-          <div className="flex flex-wrap items-center justify-between gap-4 p-5 rounded-2xl bg-[#11131f] border border-[#1e2338]">
+          <div className="flex flex-wrap items-center justify-between gap-4 p-5 rounded-2xl bg-kiroku-card border border-kiroku-border">
             <Button
               onClick={() => {
                 setEditingAnimeId(null);
@@ -506,7 +506,7 @@ export default function AdminView({ onShowToast }) {
                 value={importQuery}
                 onChange={(e) => setImportQuery(e.target.value)}
                 placeholder="Nombre o ID MyAnimeList..."
-                className="bg-[#090a10] border border-[#23273e] focus:border-amber-400 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none w-64 transition-colors"
+                className="bg-kiroku-surface border border-kiroku-border focus:border-blue-500 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none w-64 transition-colors"
               />
               <Button
                 variant="warning"
@@ -521,7 +521,7 @@ export default function AdminView({ onShowToast }) {
           </div>
 
           {/* Buscador dentro del catálogo */}
-          <div className="flex items-center bg-[#11131f] border border-[#1e2338] rounded-xl px-4 py-2.5 text-xs text-white max-w-sm">
+          <div className="flex items-center bg-kiroku-card border border-kiroku-border rounded-xl px-4 py-2.5 text-xs text-white max-w-sm">
             <Search className="w-4 h-4 text-slate-400 mr-2 flex-shrink-0" />
             <input
               type="text"
@@ -533,10 +533,10 @@ export default function AdminView({ onShowToast }) {
           </div>
 
           {/* Tabla de animes */}
-          <div className="rounded-2xl bg-[#11131f] border border-[#1e2338] overflow-hidden">
+          <div className="rounded-2xl bg-kiroku-card border border-kiroku-border overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs text-slate-300">
-                <thead className="bg-[#090a10] text-slate-400 text-[11px] font-semibold uppercase tracking-wider border-b border-[#1e2338]">
+                <thead className="bg-kiroku-surface text-slate-400 text-[11px] font-semibold uppercase tracking-wider border-b border-kiroku-border">
                   <tr>
                     <th className="px-6 py-4">Serie</th>
                     <th className="px-4 py-4">Géneros</th>
@@ -546,7 +546,7 @@ export default function AdminView({ onShowToast }) {
                     <th className="px-6 py-4 text-right">Acciones</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#1e2338]">
+                <tbody className="divide-y divide-kiroku-border">
                   {animesFiltrados.map((a) => (
                     <tr key={a._id} className="hover:bg-white/[0.02] transition-colors">
                       <td className="px-6 py-3.5 flex items-center gap-3.5">
@@ -554,7 +554,7 @@ export default function AdminView({ onShowToast }) {
                           src={a.imagenPortada}
                           alt={a.titulo}
                           referrerPolicy="no-referrer"
-                          className="w-10 h-14 rounded-lg object-cover bg-[#090a10] shadow-sm flex-shrink-0"
+                          className="w-10 h-14 rounded-lg object-cover bg-kiroku-surface shadow-sm flex-shrink-0"
                           onError={(e) => {
                             e.currentTarget.src = "https://placehold.co/100x140/121422/a855f7?text=Sin+Portada";
                           }}
@@ -598,7 +598,7 @@ export default function AdminView({ onShowToast }) {
                               setPatchModalAnime(a);
                               setPatchGenerosSeleccionados([]);
                             }}
-                            className="px-2.5 py-1.5 rounded-lg bg-[#181a2b] hover:bg-amber-400 hover:text-slate-950 text-amber-300 text-[11px] font-semibold transition-colors cursor-pointer border border-amber-400/30"
+                            className="px-2.5 py-1.5 rounded-lg bg-kiroku-card-hover hover:bg-amber-400 hover:text-slate-950 text-amber-300 text-[11px] font-semibold transition-colors cursor-pointer border border-amber-400/30"
                             title="Anexar géneros"
                           >
                             +Género
@@ -606,7 +606,7 @@ export default function AdminView({ onShowToast }) {
 
                           <button
                             onClick={() => handleOpenEdit(a)}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#1e2338] transition-colors cursor-pointer"
+                            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-kiroku-border transition-colors cursor-pointer"
                             title="Editar serie"
                           >
                             <Edit className="w-3.5 h-3.5" />
@@ -644,14 +644,14 @@ export default function AdminView({ onShowToast }) {
         <div className="flex flex-col gap-6">
           {/* Métricas limpias sin cajas anidadas */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="p-5 rounded-2xl bg-[#11131f] border border-[#1e2338] flex flex-col justify-between gap-1">
+            <div className="p-5 rounded-2xl bg-kiroku-card border border-kiroku-border flex flex-col justify-between gap-1">
               <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                 Total Registrados
               </span>
               <span className="text-2xl font-bold text-white">{usuarios.length}</span>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#11131f] border border-[#1e2338] flex flex-col justify-between gap-1">
+            <div className="p-5 rounded-2xl bg-kiroku-card border border-kiroku-border flex flex-col justify-between gap-1">
               <span className="text-[11px] font-semibold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
                 <Crown className="w-3.5 h-3.5" />
                 <span>Administradores</span>
@@ -661,7 +661,7 @@ export default function AdminView({ onShowToast }) {
               </span>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#11131f] border border-[#1e2338] flex flex-col justify-between gap-1">
+            <div className="p-5 rounded-2xl bg-kiroku-card border border-kiroku-border flex flex-col justify-between gap-1">
               <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
                 Usuarios Estándar
               </span>
@@ -673,7 +673,7 @@ export default function AdminView({ onShowToast }) {
 
           {/* Barra de búsqueda de usuarios */}
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center bg-[#11131f] border border-[#1e2338] rounded-xl px-4 py-2.5 text-xs text-white w-full sm:w-80">
+            <div className="flex items-center bg-kiroku-card border border-kiroku-border rounded-xl px-4 py-2.5 text-xs text-white w-full sm:w-80">
               <Search className="w-4 h-4 text-slate-400 mr-2 flex-shrink-0" />
               <input
                 type="text"
@@ -687,7 +687,7 @@ export default function AdminView({ onShowToast }) {
             <button
               onClick={cargarUsuarios}
               disabled={loadingUsers}
-              className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#11131f] border border-transparent hover:border-[#1e2338] transition-colors cursor-pointer flex items-center gap-2"
+              className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-kiroku-card border border-transparent hover:border-kiroku-border transition-colors cursor-pointer flex items-center gap-2"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loadingUsers ? 'animate-spin' : ''}`} />
               <span>Actualizar lista</span>
@@ -700,10 +700,10 @@ export default function AdminView({ onShowToast }) {
           />
 
           {/* Tabla de usuarios */}
-          <div className="rounded-2xl bg-[#11131f] border border-[#1e2338] overflow-hidden">
+          <div className="rounded-2xl bg-kiroku-card border border-kiroku-border overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs text-slate-300">
-                <thead className="bg-[#090a10] text-slate-400 text-[11px] font-semibold uppercase tracking-wider border-b border-[#1e2338]">
+                <thead className="bg-kiroku-surface text-slate-400 text-[11px] font-semibold uppercase tracking-wider border-b border-kiroku-border">
                   <tr>
                     <th className="px-6 py-4">Usuario</th>
                     <th className="px-4 py-4">Rol</th>
@@ -711,7 +711,7 @@ export default function AdminView({ onShowToast }) {
                     <th className="px-6 py-4 text-right">Acciones</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#1e2338]">
+                <tbody className="divide-y divide-kiroku-border">
                   {usuariosFiltrados.map((u) => {
                     const esAdmin = u.rol === 'ADMIN';
                     return (
@@ -721,12 +721,12 @@ export default function AdminView({ onShowToast }) {
                             <img
                               src={u.avatar}
                               alt={u.nombre}
-                              className="w-9 h-9 rounded-full object-cover border border-purple-500/40 shadow-sm"
+                              className="w-9 h-9 rounded-full object-cover border border-blue-500/40 shadow-sm"
                               onError={(e) => { e.currentTarget.style.display = 'none'; }}
                             />
                           ) : (
                             <div className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs ${
-                              esAdmin ? 'bg-amber-400 text-slate-950' : 'bg-purple-900/60 text-purple-200'
+                              esAdmin ? 'bg-amber-400 text-slate-950' : 'bg-blue-900/60 text-blue-200'
                             }`}>
                               {(u.nombre || 'U').substring(0, 2).toUpperCase()}
                             </div>
@@ -758,7 +758,7 @@ export default function AdminView({ onShowToast }) {
                               onClick={() => handleToggleRol(u)}
                               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                                 esAdmin
-                                  ? 'text-slate-400 hover:text-white hover:bg-[#1e2338]'
+                                  ? 'text-slate-400 hover:text-white hover:bg-kiroku-border'
                                   : 'bg-amber-400/10 hover:bg-amber-400 hover:text-slate-950 text-amber-300 border border-amber-400/30'
                               }`}
                             >

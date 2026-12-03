@@ -94,8 +94,8 @@ export default function LibraryView({ onShowToast, onOpenReviewModal, onLibraryC
 
   if (!token) {
     return (
-      <div className="p-12 text-center rounded-3xl bg-[#121422] border border-[#21263d] flex flex-col items-center gap-3">
-        <BookOpen className="w-10 h-10 text-purple-400" />
+      <div className="p-12 text-center rounded-3xl bg-kiroku-card border border-kiroku-border flex flex-col items-center gap-3">
+        <BookOpen className="w-10 h-10 text-blue-400" />
         <h2 className="text-base font-bold text-white">Inicia sesión para gestionar tu biblioteca</h2>
         <p className="text-xs text-slate-400 max-w-md">
           Guarda tus animes favoritos, marca tu progreso capítulo a capítulo y sincroniza tus historias. Ve a la sección "Mi Perfil" para ingresar con tus credenciales.
@@ -126,7 +126,7 @@ export default function LibraryView({ onShowToast, onOpenReviewModal, onLibraryC
 
         <button
           onClick={cargarSeguimientos}
-          className="px-3.5 py-1.5 rounded-xl bg-[#121422] hover:bg-[#1a1d2e] border border-[#21263d] text-xs font-semibold text-slate-300 flex items-center gap-2 transition-colors cursor-pointer self-start sm:self-auto"
+          className="px-3.5 py-1.5 rounded-xl bg-kiroku-card hover:bg-kiroku-card-hover border border-kiroku-border text-xs font-semibold text-slate-300 flex items-center gap-2 transition-colors cursor-pointer self-start sm:self-auto"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           <span>Actualizar</span>
@@ -134,7 +134,7 @@ export default function LibraryView({ onShowToast, onOpenReviewModal, onLibraryC
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 border-b border-[#1b1f33] pb-3 overflow-x-auto no-scrollbar">
+      <div className="flex items-center gap-2 border-b border-kiroku-border pb-3 overflow-x-auto no-scrollbar">
         {tabs.map((tab) => {
           const isActive = activeTab === tab;
           return (
@@ -143,8 +143,8 @@ export default function LibraryView({ onShowToast, onOpenReviewModal, onLibraryC
               onClick={() => setActiveTab(tab)}
               className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-purple-600 text-white shadow-md shadow-purple-600/30'
-                  : 'text-slate-400 hover:text-white hover:bg-[#121422]'
+                  ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
+                  : 'text-slate-400 hover:text-white hover:bg-kiroku-card'
               }`}
             >
               <span>{tab} ({tab === 'Todos' ? items.length : counts[tab] || 0})</span>
@@ -163,7 +163,7 @@ export default function LibraryView({ onShowToast, onOpenReviewModal, onLibraryC
           return (
             <div
               key={item._id}
-              className="p-4 rounded-2xl bg-[#121422] border border-[#21263d] hover:border-purple-500/30 transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+              className="p-4 rounded-2xl bg-kiroku-card border border-kiroku-border hover:border-blue-500/30 transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
             >
               {/* Anime info */}
               <div className="flex items-center gap-3.5 min-w-[240px]">
@@ -171,7 +171,7 @@ export default function LibraryView({ onShowToast, onOpenReviewModal, onLibraryC
                   src={anime.imagenPortada}
                   alt={anime.titulo}
                   referrerPolicy="no-referrer"
-                  className="w-12 h-16 rounded-xl object-cover bg-[#090a10] shadow-sm flex-shrink-0"
+                  className="w-12 h-16 rounded-xl object-cover bg-kiroku-surface shadow-sm flex-shrink-0"
                   onError={(e) => {
                     e.currentTarget.src = "https://placehold.co/100x140/121422/a855f7?text=Sin+Portada";
                   }}
@@ -190,7 +190,7 @@ export default function LibraryView({ onShowToast, onOpenReviewModal, onLibraryC
                 <select
                   value={item.estado}
                   onChange={(e) => handleStateChange(item, e.target.value)}
-                  className="bg-[#090a10] border border-[#262c46] text-xs font-semibold text-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none"
+                  className="bg-kiroku-surface border border-kiroku-border-light text-xs font-semibold text-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none"
                 >
                   <option value="Viendo">Viendo</option>
                   <option value="Completado">Completado</option>
@@ -205,10 +205,10 @@ export default function LibraryView({ onShowToast, onOpenReviewModal, onLibraryC
                   <span className="font-semibold">{item.episodioActual} / {totalEps || '∞'} caps</span>
                   <span className="text-[10px] text-slate-500 font-mono">{percent}%</span>
                 </div>
-                <div className="w-full bg-[#1b1f33] h-2 rounded-full overflow-hidden">
+                <div className="w-full bg-kiroku-border h-2 rounded-full overflow-hidden">
                   <div
                     style={{ width: `${percent}%` }}
-                    className="bg-purple-500 h-full rounded-full transition-all"
+                    className="bg-blue-500 h-full rounded-full transition-all"
                   />
                 </div>
               </div>
@@ -218,7 +218,7 @@ export default function LibraryView({ onShowToast, onOpenReviewModal, onLibraryC
                 <button
                   onClick={() => handleDecrement(item)}
                   disabled={item.episodioActual <= 0}
-                  className="w-8 h-8 rounded-lg bg-[#1b1f33] hover:bg-[#262c46] text-slate-300 disabled:opacity-30 flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-lg bg-kiroku-border hover:bg-kiroku-card-hover text-slate-300 disabled:opacity-30 flex items-center justify-center transition-colors cursor-pointer"
                   title="Restar 1 capítulo"
                 >
                   <Minus className="w-3.5 h-3.5" />
@@ -239,7 +239,7 @@ export default function LibraryView({ onShowToast, onOpenReviewModal, onLibraryC
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => onOpenReviewModal && onOpenReviewModal(anime._id)}
-                  className="p-2 rounded-lg text-slate-400 hover:text-purple-300 hover:bg-purple-950/30 transition-colors cursor-pointer"
+                  className="p-2 rounded-lg text-slate-400 hover:text-blue-300 hover:bg-blue-950/30 transition-colors cursor-pointer"
                   title="Ver o escribir reseña de este anime"
                 >
                   <MessageSquare className="w-4 h-4" />
@@ -257,7 +257,7 @@ export default function LibraryView({ onShowToast, onOpenReviewModal, onLibraryC
         })}
 
         {visibleItems.length === 0 && !loading && (
-          <div className="p-12 text-center rounded-2xl bg-[#121422] border border-[#21263d] text-slate-400 text-xs">
+          <div className="p-12 text-center rounded-2xl bg-kiroku-card border border-kiroku-border text-slate-400 text-xs">
             No tienes animes en estado "{activeTab}". Puedes agregar títulos desde la sección "Catálogo de Animes".
           </div>
         )}

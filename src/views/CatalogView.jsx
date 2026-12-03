@@ -123,9 +123,9 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
       </div>
 
       {/* Filter and Query Bar */}
-      <form onSubmit={handleSearchSubmit} className="p-5 rounded-3xl bg-[#121422] border border-[#21263d] flex flex-col gap-4">
+      <form onSubmit={handleSearchSubmit} className="p-5 rounded-3xl bg-kiroku-card border border-kiroku-border flex flex-col gap-4">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex-1 min-w-[220px] flex items-center bg-[#090a10] border border-[#23273e] focus-within:border-purple-500 rounded-xl px-3 py-2 text-xs">
+          <div className="flex-1 min-w-[220px] flex items-center bg-kiroku-surface border border-kiroku-border focus-within:border-blue-500 rounded-xl px-3 py-2 text-xs">
             <Search className="w-4 h-4 text-slate-400 mr-2 flex-shrink-0" />
             <input
               type="text"
@@ -160,12 +160,12 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
           <div className="flex flex-col gap-1">
             <label className="text-[11px] text-slate-500 font-semibold flex items-center justify-between">
               <span>Género</span>
-              {cargandoGeneros && <span className="text-[10px] text-purple-400">cargando...</span>}
+              {cargandoGeneros && <span className="text-[10px] text-blue-400">cargando...</span>}
             </label>
             <select
               value={genero}
               onChange={(e) => setGenero(e.target.value)}
-              className="bg-[#090a10] border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+              className="bg-kiroku-surface border border-kiroku-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
             >
               <option value="">Todos los géneros</option>
               {listaGeneros.map(g => (
@@ -180,7 +180,7 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
             <select
               value={estado}
               onChange={(e) => setEstado(e.target.value)}
-              className="bg-[#090a10] border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+              className="bg-kiroku-surface border border-kiroku-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
             >
               <option value="">Todos los estados</option>
               <option value="Finalizado">Finalizado</option>
@@ -199,7 +199,7 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
               value={anio}
               onChange={(e) => setAnio(e.target.value)}
               placeholder="Ej: 2023"
-              className="bg-[#090a10] border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+              className="bg-kiroku-surface border border-kiroku-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
             />
           </div>
 
@@ -209,7 +209,7 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
             <select
               value={orden}
               onChange={(e) => setOrden(e.target.value)}
-              className="bg-[#090a10] border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+              className="bg-kiroku-surface border border-kiroku-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
             >
               <option value="recientes">Más recientes</option>
               <option value="calificacion">Mejor calificados</option>
@@ -231,7 +231,7 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
       <div className="flex items-center justify-between text-xs text-slate-400">
         <span>Mostrando <strong>{animes.length}</strong> de <strong>{total}</strong> series encontradas</span>
         {loading && (
-          <span className="text-purple-400 font-medium flex items-center gap-1.5 animate-pulse">
+          <span className="text-blue-400 font-medium flex items-center gap-1.5 animate-pulse">
             <RefreshCw className="w-3.5 h-3.5 animate-spin" />
             <span>Cargando catálogo...</span>
           </span>
@@ -252,18 +252,18 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
       </div>
 
       {animes.length === 0 && !loading && (
-        <div className="p-12 text-center rounded-3xl bg-[#121422] border border-[#21263d] text-slate-400 text-xs">
+        <div className="p-12 text-center rounded-3xl bg-kiroku-card border border-kiroku-border text-slate-400 text-xs">
           No se encontraron animes con los filtros seleccionados.
         </div>
       )}
 
       {/* Pagination Controls */}
       {totalPaginas > 1 && (
-        <div className="flex items-center justify-center gap-3 pt-4 border-t border-[#1b1f33]">
+        <div className="flex items-center justify-center gap-3 pt-4 border-t border-kiroku-border">
           <button
             onClick={() => cargarCatalogo(pagina - 1)}
             disabled={pagina <= 1}
-            className="px-3.5 py-1.5 rounded-xl bg-[#121422] hover:bg-[#1a1d2e] border border-[#21263d] text-xs font-semibold text-slate-300 disabled:opacity-30 flex items-center gap-1 transition-colors cursor-pointer"
+            className="px-3.5 py-1.5 rounded-xl bg-kiroku-card hover:bg-kiroku-card-hover border border-kiroku-border text-xs font-semibold text-slate-300 disabled:opacity-30 flex items-center gap-1 transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
             <span>Anterior</span>
@@ -274,7 +274,7 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
           <button
             onClick={() => cargarCatalogo(pagina + 1)}
             disabled={pagina >= totalPaginas}
-            className="px-3.5 py-1.5 rounded-xl bg-[#121422] hover:bg-[#1a1d2e] border border-[#21263d] text-xs font-semibold text-slate-300 disabled:opacity-30 flex items-center gap-1 transition-colors cursor-pointer"
+            className="px-3.5 py-1.5 rounded-xl bg-kiroku-card hover:bg-kiroku-card-hover border border-kiroku-border text-xs font-semibold text-slate-300 disabled:opacity-30 flex items-center gap-1 transition-colors cursor-pointer"
           >
             <span>Siguiente</span>
             <ChevronRight className="w-4 h-4" />
@@ -288,7 +288,7 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Volver arriba"
           title="Volver arriba"
-          className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-purple-600/90 hover:bg-purple-500 text-white shadow-lg shadow-purple-950/40 flex items-center justify-center transition-colors cursor-pointer"
+          className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-blue-600/90 hover:bg-blue-500 text-white shadow-lg shadow-blue-950/40 flex items-center justify-center transition-colors cursor-pointer"
         >
           <ArrowUp className="w-5 h-5" />
         </button>

@@ -16,14 +16,14 @@ export default function UserAvatar({
     ? isCompact
       ? 'border-2 border-amber-400'
       : 'border-2 border-amber-400 ring-2 ring-amber-400/20'
-    : 'border border-purple-500/40';
+    : 'border border-blue-500/40';
   const fallbackStyle = isAdmin
     ? isCompact
       ? 'bg-amber-400 text-slate-950 font-black'
       : 'bg-amber-400 text-slate-950 shadow-md shadow-amber-400/30'
     : isCompact
-      ? 'bg-purple-900 text-purple-200'
-      : 'bg-purple-900/60 border border-purple-500/40 text-purple-200';
+      ? 'bg-blue-900 text-blue-200'
+      : 'bg-blue-900/60 border border-blue-500/40 text-blue-200';
   const initials = (name || 'U').substring(0, 2).toUpperCase();
 
   if (src) {

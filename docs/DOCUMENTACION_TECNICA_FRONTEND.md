@@ -253,6 +253,18 @@ Para evitar que las imágenes de portada se muestren rotas:
 2. Se añadió el atributo `referrerPolicy="no-referrer"` en todas las etiquetas `<img>` de la aplicación.
 3. Se implementó un manejador de error `onError` en cada imagen que conmuta hacia un placeholder estilizado de alta disponibilidad (`placehold.co`) en caso de cualquier falla de red.
 
+### 7.3. Sistema visual y paleta azul
+La interfaz utiliza una escala oscura azul marino para el fondo, la navegación, las tarjetas y los bordes, con azul brillante para los acentos interactivos. La paleta se centraliza en `tailwind.config.js` bajo `theme.extend.colors.kiroku`:
+
+* `bg`, `sidebar` y `surface`: fondo general, barra lateral y superficies de controles.
+* `card` y `card-hover`: tarjetas y sus estados interactivos.
+* `border` y `border-light`: separadores y bordes.
+* `blue`: acento de marca, con tonos normal, claro, oscuro y resplandor.
+
+El cambio reemplazó los colores violetas por clases azules de Tailwind y sustituyó los colores hexadecimales repetidos de las vistas por clases semánticas como `bg-kiroku-card`, `bg-kiroku-surface` y `border-kiroku-border`. `src/App.jsx` usa `bg-kiroku-bg` para el fondo de la aplicación; `src/index.css` aplica la misma familia al `body` y a la barra de desplazamiento. Las vistas y componentes reutilizables consumen esos tokens para mantener coherentes el catálogo, la biblioteca, las reseñas, el dashboard, el perfil, la administración, los modales y la navegación.
+
+Se mantuvieron tonos de estado —rojo/rosa para errores, ámbar para advertencias y puntuaciones destacadas, y lima para acciones exitosas— para no confundirlos con el color de marca.
+
 ---
 
 ## 8. Despliegue en Servicios de Hosting

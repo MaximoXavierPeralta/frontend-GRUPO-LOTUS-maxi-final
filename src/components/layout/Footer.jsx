@@ -2,7 +2,7 @@ import React from 'react';
 
 export default function Footer() {
   return (
-    <footer className="mt-14 pt-8 pb-10 border-t border-[#181a27] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+    <footer className="mt-14 pt-8 pb-10 border-t border-kiroku-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
       <div className="flex items-center gap-2">
         <span className="font-semibold text-slate-400">kiroku</span>
         <span>—</span>

@@ -36,7 +36,7 @@ export default function GenerosPatchModal({
           Elige los géneros que deseas anexar. Los géneros previos se conservarán intactos en el backend.
         </p>
 
-        <div className="p-3.5 rounded-xl bg-[#090a10] border border-[#1e2338] max-h-40 overflow-y-auto flex flex-wrap gap-1.5">
+        <div className="p-3.5 rounded-xl bg-kiroku-surface border border-kiroku-border max-h-40 overflow-y-auto flex flex-wrap gap-1.5">
           {generos.map((g) => {
             const yaLoTiene = anime.generos?.includes(g.nombre);
             const isSelected = selectedGeneros.includes(g.nombre);
@@ -48,10 +48,10 @@ export default function GenerosPatchModal({
                 onClick={() => onToggleGenero(g.nombre)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
                   yaLoTiene
-                    ? 'bg-[#181a2b] text-slate-600 cursor-not-allowed'
+                    ? 'bg-kiroku-card-hover text-slate-600 cursor-not-allowed'
                     : isSelected
                     ? 'bg-amber-400 text-slate-950 font-bold'
-                    : 'bg-[#181a2b] text-slate-300 hover:text-white'
+                    : 'bg-kiroku-card-hover text-slate-300 hover:text-white'
                 }`}
               >
                 {yaLoTiene ? `✓ ${g.nombre}` : isSelected ? `+ ${g.nombre}` : g.nombre}

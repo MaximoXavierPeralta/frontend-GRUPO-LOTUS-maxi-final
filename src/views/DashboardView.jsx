@@ -61,7 +61,7 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
-            <BarChart3 className="w-7 h-7 text-purple-400" />
+            <BarChart3 className="w-7 h-7 text-blue-400" />
             <span>Dashboard y Estadísticas</span>
           </h1>
           <p className="text-xs text-slate-400 mt-1">
@@ -72,7 +72,7 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
         <button
           onClick={cargarDatos}
           disabled={loading}
-          className="px-3.5 py-1.5 rounded-xl bg-[#121422] hover:bg-[#1a1d2e] border border-[#21263d] text-xs font-semibold text-slate-300 flex items-center gap-2 transition-colors cursor-pointer self-start sm:self-auto"
+          className="px-3.5 py-1.5 rounded-xl bg-kiroku-card hover:bg-kiroku-card-hover border border-kiroku-border text-xs font-semibold text-slate-300 flex items-center gap-2 transition-colors cursor-pointer self-start sm:self-auto"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           <span>Actualizar</span>
@@ -81,7 +81,7 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
 
       {/* SECCIÓN 1: ESTADÍSTICAS PERSONALES (GET /api/usuarios/me/estadisticas) */}
       <div className="flex flex-col gap-4">
-        <div className="flex items-center justify-between border-b border-[#1b1f33] pb-2">
+        <div className="flex items-center justify-between border-b border-kiroku-border pb-2">
           <h2 className="text-sm font-bold text-white flex items-center gap-2">
             <span>Mi Rendimiento Personal</span>
           </h2>
@@ -92,8 +92,8 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Episodios vistos */}
-          <div className="p-4 rounded-2xl bg-[#121422] border border-[#21263d] flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-purple-950/60 border border-purple-800/40 flex items-center justify-center text-purple-400">
+          <div className="p-4 rounded-2xl bg-kiroku-card border border-kiroku-border flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-xl bg-blue-950/60 border border-blue-800/40 flex items-center justify-center text-blue-400">
               <CheckCircle className="w-5 h-5" />
             </div>
             <div>
@@ -105,7 +105,7 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
           </div>
 
           {/* Horas vistas (fórmula: episodios * 24 / 60) */}
-          <div className="p-4 rounded-2xl bg-[#121422] border border-[#21263d] flex items-center gap-3.5">
+          <div className="p-4 rounded-2xl bg-kiroku-card border border-kiroku-border flex items-center gap-3.5">
             <div className="w-10 h-10 rounded-xl bg-lime-950/60 border border-lime-800/40 flex items-center justify-center text-lime-400">
               <Clock className="w-5 h-5" />
             </div>
@@ -118,13 +118,13 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
           </div>
 
           {/* Series por estado */}
-          <div className="p-4 rounded-2xl bg-[#121422] border border-[#21263d] col-span-1 sm:col-span-2">
+          <div className="p-4 rounded-2xl bg-kiroku-card border border-kiroku-border col-span-1 sm:col-span-2">
             <span className="text-xs font-bold text-slate-300 block mb-2">Desglose de Biblioteca por Estado</span>
             <div className="grid grid-cols-4 gap-2 text-center">
               {['Viendo', 'Completado', 'Pendiente', 'Abandonado'].map((st) => {
                 const found = personalStats?.porEstado?.find(e => e.estado === st);
                 return (
-                  <div key={st} className="p-2 rounded-xl bg-[#090a10] border border-[#1b1f33]">
+                  <div key={st} className="p-2 rounded-xl bg-kiroku-surface border border-kiroku-border">
                     <span className="text-sm font-bold text-white">
                       {isLoggedIn ? (found ? found.cantidad : 0) : '—'}
                     </span>
@@ -138,7 +138,7 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
 
         {/* Géneros favoritos del usuario ($lookup & $unwind) */}
         {isLoggedIn && (
-          <div className="p-4 rounded-2xl bg-[#121422] border border-[#21263d]">
+          <div className="p-4 rounded-2xl bg-kiroku-card border border-kiroku-border">
             <span className="text-xs font-bold text-slate-300 block mb-2.5">
               Mis Géneros más Vistos en Biblioteca
             </span>
@@ -147,10 +147,10 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
                 {personalStats.generosFavoritos.map((g) => (
                   <span
                     key={g.genero}
-                    className="px-3 py-1 rounded-xl bg-[#1a1d2e] border border-[#272d47] text-xs font-medium text-purple-300 flex items-center gap-2"
+                    className="px-3 py-1 rounded-xl bg-kiroku-card-hover border border-kiroku-border-light text-xs font-medium text-blue-300 flex items-center gap-2"
                   >
                     <span>{g.genero}</span>
-                    <span className="px-1.5 py-0.2 rounded-full bg-purple-900/60 text-[10px] text-white">
+                    <span className="px-1.5 py-0.2 rounded-full bg-blue-900/60 text-[10px] text-white">
                       {g.cantidad} animes
                     </span>
                   </span>
@@ -167,7 +167,7 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
 
       {/* SECCIÓN 2: RANKINGS DE LA COMUNIDAD (GET /api/stats/rankings) */}
       <div className="flex flex-col gap-4">
-        <div className="border-b border-[#1b1f33] pb-2">
+        <div className="border-b border-kiroku-border pb-2">
           <h2 className="text-sm font-bold text-white flex items-center gap-2">
             <Trophy className="w-4 h-4 text-amber-400" />
             <span>Rankings de la Comunidad</span>
@@ -176,7 +176,7 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* Top 10 Mejor Puntuados */}
-          <div className="p-5 rounded-3xl bg-[#121422] border border-[#21263d] flex flex-col gap-3">
+          <div className="p-5 rounded-3xl bg-kiroku-card border border-kiroku-border flex flex-col gap-3">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
                 <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
@@ -185,13 +185,13 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
               <span className="text-[10px] text-slate-500">Por promedio de reseñas</span>
             </div>
 
-            <div className="divide-y divide-[#1b1f33]">
+            <div className="divide-y divide-kiroku-border">
               {rankings.mejorPuntuados && rankings.mejorPuntuados.length > 0 ? (
                 rankings.mejorPuntuados.map((a, i) => (
                   <div 
                     key={a._id || i} 
                     onClick={() => onOpenDetail && onOpenDetail(a)}
-                    className="py-2.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#181a2b] px-2 rounded-xl transition-colors"
+                    className="py-2.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-kiroku-card-hover px-2 rounded-xl transition-colors"
                     title="Ver ficha técnica"
                   >
                     <div className="flex items-center gap-3">
@@ -200,11 +200,11 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
                         <img 
                           src={a.imagenPortada} 
                           alt={a.titulo} 
-                          className="w-8 h-10 rounded-md object-cover bg-[#090a10]"
+                          className="w-8 h-10 rounded-md object-cover bg-kiroku-surface"
                           onError={(e) => { e.currentTarget.style.display = 'none'; }}
                         />
                       )}
-                      <span className="text-xs font-semibold text-white hover:text-purple-300 transition-colors">
+                      <span className="text-xs font-semibold text-white hover:text-blue-300 transition-colors">
                         {a.titulo}
                       </span>
                     </div>
@@ -226,7 +226,7 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
           </div>
 
           {/* Top 10 Más Seguidos */}
-          <div className="p-5 rounded-3xl bg-[#121422] border border-[#21263d] flex flex-col gap-3">
+          <div className="p-5 rounded-3xl bg-kiroku-card border border-kiroku-border flex flex-col gap-3">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
                 <Flame className="w-3.5 h-3.5 text-rose-500" />
@@ -235,13 +235,13 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
               <span className="text-[10px] text-slate-500">Por total de seguidores</span>
             </div>
 
-            <div className="divide-y divide-[#1b1f33]">
+            <div className="divide-y divide-kiroku-border">
               {rankings.masSeguidos && rankings.masSeguidos.length > 0 ? (
                 rankings.masSeguidos.map((a, i) => (
                   <div 
                     key={a._id || i} 
                     onClick={() => onOpenDetail && onOpenDetail(a)}
-                    className="py-2.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#181a2b] px-2 rounded-xl transition-colors"
+                    className="py-2.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-kiroku-card-hover px-2 rounded-xl transition-colors"
                     title="Ver ficha técnica"
                   >
                     <div className="flex items-center gap-3">
@@ -250,15 +250,15 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
                         <img 
                           src={a.imagenPortada} 
                           alt={a.titulo} 
-                          className="w-8 h-10 rounded-md object-cover bg-[#090a10]"
+                          className="w-8 h-10 rounded-md object-cover bg-kiroku-surface"
                           onError={(e) => { e.currentTarget.style.display = 'none'; }}
                         />
                       )}
-                      <span className="text-xs font-semibold text-white hover:text-purple-300 transition-colors">
+                      <span className="text-xs font-semibold text-white hover:text-blue-300 transition-colors">
                         {a.titulo}
                       </span>
                     </div>
-                    <span className="text-xs font-bold text-purple-400">
+                    <span className="text-xs font-bold text-blue-400">
                       {(a.seguidores ?? a.totalSeguidores ?? 0)} {(a.seguidores ?? a.totalSeguidores ?? 0) === 1 ? 'seguidor' : 'seguidores'}
                     </span>
                   </div>
