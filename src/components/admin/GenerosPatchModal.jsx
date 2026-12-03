@@ -1,4 +1,6 @@
 import React from 'react';
+import Button from '../common/Button';
+import Modal from '../common/Modal';
 
 /**
  * Modal para anexar géneros a un anime existente sin reemplazar los previos (PATCH)
@@ -14,8 +16,10 @@ export default function GenerosPatchModal({
   if (!anime) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
-      <div className="bg-[#11131f] border border-amber-400/40 rounded-2xl max-w-md w-full p-6 flex flex-col gap-4 shadow-2xl">
+    <Modal
+      onClose={onClose}
+      variant="genrePatch"
+    >
         <div className="flex items-center justify-between">
           <h3 className="text-base font-bold text-white">
             Sumar géneros a "{anime.titulo}"
@@ -63,15 +67,15 @@ export default function GenerosPatchModal({
           >
             Cancelar
           </button>
-          <button
+          <Button
+            variant="warning"
             onClick={onSubmit}
             disabled={selectedGeneros.length === 0}
-            className="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs cursor-pointer disabled:opacity-40"
+            className="px-5 py-2 rounded-xl font-bold text-xs cursor-pointer disabled:opacity-40"
           >
             Guardar ({selectedGeneros.length})
-          </button>
+          </Button>
         </div>
-      </div>
-    </div>
+    </Modal>
   );
 }

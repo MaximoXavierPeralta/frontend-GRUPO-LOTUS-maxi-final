@@ -1,4 +1,6 @@
 import React from 'react';
+import Button from '../common/Button';
+import Modal from '../common/Modal';
 
 /**
  * Modal para dar de alta o editar una serie del catálogo oficial
@@ -16,8 +18,10 @@ export default function AnimeFormModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
-      <div className="bg-[#11131f] border border-[#1e2338] rounded-2xl max-w-lg w-full p-6 flex flex-col gap-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+    <Modal
+      onClose={onClose}
+      variant="animeForm"
+    >
         <div className="flex items-center justify-between">
           <h3 className="text-base font-bold text-white">
             {isEditing ? 'Editar Serie' : 'Nueva Serie en Catálogo'}
@@ -126,15 +130,14 @@ export default function AnimeFormModal({
             >
               Cancelar
             </button>
-            <button
+            <Button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs cursor-pointer shadow-md"
+              className="px-5 py-2 rounded-xl font-bold text-xs cursor-pointer shadow-md"
             >
               {isEditing ? 'Guardar Cambios' : 'Crear Serie'}
-            </button>
+            </Button>
           </div>
         </form>
-      </div>
-    </div>
+    </Modal>
   );
 }

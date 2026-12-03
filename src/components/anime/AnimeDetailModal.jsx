@@ -1,5 +1,10 @@
 import React from 'react';
-import { Star, Plus, Check, X, MessageSquare, Crown } from 'lucide-react';
+import { Plus, Check, X, MessageSquare, Crown } from 'lucide-react';
+import Button from '../common/Button';
+import Modal from '../common/Modal';
+import RatingDisplay from '../common/RatingDisplay';
+import UserAvatar from '../common/UserAvatar';
+import GenreChip from './GenreChip';
 
 /**
  * Modal con ficha técnica detallada y reseñas de un anime
@@ -17,14 +22,11 @@ export default function AnimeDetailModal({
   if (!isOpen || !anime) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-sm"
-      onClick={onClose}
+    <Modal
+      onClose={onClose}
+      closeOnBackdrop
+      variant="detail"
     >
-      <div
-        className="bg-[#121422] border border-[#272d47] rounded-3xl max-w-2xl w-full p-5 sm:p-6 flex flex-col gap-5 shadow-2xl relative max-h-[90vh] overflow-y-auto"
-        onClick={(e) => e.stopPropagation()}
-      >
         {/* Header con portada y título */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3 sm:gap-4">
@@ -44,9 +46,8 @@ export default function AnimeDetailModal({
               {anime.tituloOriginal && (
                 <p className="text-xs text-slate-400 italic mt-0.5">{anime.tituloOriginal}</p>
               )}
-              <div className="flex items-center gap-2 text-xs font-bold text-amber-400 mt-1">
-                <Star className="w-3.5 h-3.5 fill-amber-400" />
-                <span>{anime.calificacionPromedio || 0} ★</span>
+              <div className="flex items-center gap-2 text-xs font-bold mt-1">
+                <RatingDisplay value={anime.calificacionPromedio} />
                 <span className="text-slate-500 font-normal">({anime.totalResenas || 0} reseñas)</span>
               </div>
             </div>
@@ -82,9 +83,9 @@ export default function AnimeDetailModal({
         {/* Géneros */}
         <div className="flex flex-wrap gap-1.5">
           {Array.isArray(anime.generos) && anime.generos.map((g) => (
-            <span key={g} className="px-2.5 py-0.5 rounded-lg bg-[#1a1d2e] text-[11px] font-semibold text-purple-300 border border-[#2b314e]">
+            <GenreChip key={g} variant="detail">
               {g}
-            </span>
+            </GenreChip>
           ))}
         </div>
 
@@ -139,25 +140,13 @@ export default function AnimeDetailModal({
                 >
                   <div className="flex items-center justify-between text-[11px]">
                     <div className="flex items-center gap-2">
-                      {avatarSrc ? (
-                        <img
-                          src={avatarSrc}
-                          alt={autor.nombre || 'Avatar'}
-                          referrerPolicy="no-referrer"
-                          className={`w-6 h-6 rounded-full object-cover ${
-                            esAdmin ? 'border-2 border-amber-400' : 'border border-purple-500/40'
-                          }`}
-                          onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                        />
-                      ) : (
-                        <div
-                          className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-[10px] ${
-                            esAdmin ? 'bg-amber-400 text-slate-950 font-black' : 'bg-purple-900 text-purple-200'
-                          }`}
-                        >
-                          {(autor.nombre || 'U').substring(0, 2).toUpperCase()}
-                        </div>
-                      )}
+                      <UserAvatar
+                        src={avatarSrc}
+                        name={autor.nombre}
+                        isAdmin={esAdmin}
+                        variant="compact"
+                        referrerPolicy="no-referrer"
+                      />
 
                       <span className="font-bold text-white flex items-center gap-1.5">
                         <span>{autor.nombre || 'Usuario'}</span>
@@ -170,7 +159,11 @@ export default function AnimeDetailModal({
                       </span>
                     </div>
 
-                    <span className="font-bold text-amber-400">{r.calificacion} / 10 ★</span>
+                    <RatingDisplay
+                      value={r.calificacion}
+                      max={10}
+                      className="font-bold"
+                    />
                   </div>
 
                   {r.spoiler && (
@@ -194,18 +187,19 @@ export default function AnimeDetailModal({
 
         {/* Acciones inferiores */}
         <div className="flex items-center gap-3 pt-2 border-t border-[#1b1f33]">
-          <button
+          <Button
+            variant={isAlreadyInLibrary ? 'success' : 'primary'}
             disabled={isAlreadyInLibrary}
             onClick={() => !isAlreadyInLibrary && onAddToLibrary(anime._id, anime.titulo)}
             className={`flex-1 py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-colors ${
               isAlreadyInLibrary
-                ? 'bg-lime-400 text-slate-950 font-bold opacity-90 cursor-default'
-                : 'bg-purple-600 hover:bg-purple-500 text-white cursor-pointer shadow-lg shadow-purple-600/30'
+                ? 'opacity-90 cursor-default'
+                : 'cursor-pointer shadow-lg'
             }`}
           >
             {isAlreadyInLibrary ? <Check className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
             <span>{isAlreadyInLibrary ? 'En tu Biblioteca' : 'Añadir a mi Biblioteca'}</span>
-          </button>
+          </Button>
           <button
             onClick={onClose}
             className="px-4 sm:px-5 py-2.5 rounded-xl bg-[#1b1f33] hover:bg-[#282e4a] text-slate-300 text-xs font-medium transition-colors cursor-pointer"
@@ -213,7 +207,6 @@ export default function AnimeDetailModal({
             Cerrar
           </button>
         </div>
-      </div>
-    </div>
+    </Modal>
   );
 }

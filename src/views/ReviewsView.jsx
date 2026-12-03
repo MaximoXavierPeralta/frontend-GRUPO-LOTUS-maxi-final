@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { MessageSquare, Star, Send, Trash2, Edit, ShieldAlert, ShieldCheck, Crown } from 'lucide-react';
+import { MessageSquare, Send, Trash2, Edit, ShieldAlert, ShieldCheck, Crown } from 'lucide-react';
 import { kirokuApi } from '../services/api';
+import Button from '../components/common/Button';
+import RatingDisplay from '../components/common/RatingDisplay';
+import UserAvatar from '../components/common/UserAvatar';
 
 export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
   const [animes, setAnimes] = useState([]);
@@ -189,10 +192,11 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold text-slate-300">Calificación (1 al 10):</span>
-                <span className="font-black text-amber-400 text-sm flex items-center gap-1">
-                  <Star className="w-3.5 h-3.5 fill-amber-400" />
-                  {calificacion} / 10
-                </span>
+                <RatingDisplay
+                  value={calificacion}
+                  max={10}
+                  className="font-black text-sm"
+                />
               </div>
               <input
                 type="range"
@@ -229,14 +233,14 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
               <span>Advertir que esta reseña contiene spoilers</span>
             </label>
 
-            <button
+            <Button
               type="submit"
               disabled={submitting}
-              className="py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer shadow-lg shadow-purple-600/30"
+              className="py-2.5 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer shadow-lg"
             >
               <Send className="w-3.5 h-3.5" />
               <span>{submitting ? 'Publicando...' : 'Publicar Reseña'}</span>
-            </button>
+            </Button>
           </form>
         </div>
 
@@ -294,28 +298,11 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
                       {/* Avatar del autor: si tiene imagen la muestra */}
-                      {avatarSrc ? (
-                        <img
-                          src={avatarSrc}
-                          alt={autor.nombre || 'Avatar'}
-                          className={`w-10 h-10 rounded-full object-cover shadow-md ${
-                            esAdmin ? 'border-2 border-amber-400 ring-2 ring-amber-400/20' : 'border border-purple-500/40'
-                          }`}
-                          onError={(e) => {
-                            e.currentTarget.style.display = 'none';
-                          }}
-                        />
-                      ) : (
-                        <div
-                          className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs ${
-                            esAdmin
-                              ? 'bg-amber-400 text-slate-950 shadow-md shadow-amber-400/30'
-                              : 'bg-purple-900/60 border border-purple-500/40 text-purple-200'
-                          }`}
-                        >
-                          {(autor.nombre || 'U').substring(0, 2).toUpperCase()}
-                        </div>
-                      )}
+                      <UserAvatar
+                        src={avatarSrc}
+                        name={autor.nombre}
+                        isAdmin={esAdmin}
+                      />
 
                       <div>
                         <div className="flex items-center gap-2">
@@ -337,10 +324,13 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                     <div className="flex items-center gap-2">
                       <div className={`px-2 py-0.5 rounded-md text-xs font-bold ${
                         esAdmin
-                          ? 'bg-amber-400/20 border border-amber-400/50 text-amber-300 font-extrabold'
-                          : 'bg-[#252818] border border-[#484e27] text-lime-400'
+                          ? 'bg-amber-400/20 border border-amber-400/50 font-extrabold'
+                          : 'bg-[#252818] border border-[#484e27]'
                       }`}>
-                        {rev.calificacion} / 10 ★
+                        <RatingDisplay
+                          value={rev.calificacion}
+                          max={10}
+                        />
                       </div>
 
                       {!isEditingThis && (esAutor || puedeEliminar) && (
@@ -373,7 +363,11 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                     <form onSubmit={handleSaveEdit} className="flex flex-col gap-3 pt-2 border-t border-[#1b1f33]">
                       <div className="flex items-center justify-between text-xs">
                         <span className="text-slate-300">Modificar Calificación:</span>
-                        <span className="font-bold text-amber-400">{editCalificacion} / 10 ★</span>
+                        <RatingDisplay
+                          value={editCalificacion}
+                          max={10}
+                          className="font-bold"
+                        />
                       </div>
                       <input
                         type="range"
@@ -411,13 +405,13 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                         >
                           Cancelar
                         </button>
-                        <button
+                        <Button
                           type="submit"
                           disabled={savingEdit}
-                          className="px-3.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold cursor-pointer"
+                          className="px-3.5 py-1 rounded-lg text-xs font-semibold cursor-pointer"
                         >
                           {savingEdit ? 'Guardando...' : 'Guardar Cambios'}
-                        </button>
+                        </Button>
                       </div>
                     </form>
                   ) : (

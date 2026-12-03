@@ -14,7 +14,7 @@
 
 ### Principios de Diseño:
 1. **Desacoplamiento Total:** La aplicación frontend funciona como un cliente estático independiente que consume exclusivamente los endpoints expuestos por la API REST del backend.
-2. **Navegación Fluida (SPA):** La navegación entre secciones no realiza recargas de página (*full page reloads*); utiliza la **HTML5 History API** (`pushState` y eventos `popstate`) para alternar vistas y sincronizar la URL de forma instantánea.
+2. **Navegación Fluida (SPA):** La navegación entre secciones no realiza recargas de página (*full page reloads*); utiliza **React Router** sobre la HTML5 History API para sincronizar las URLs y mostrar las vistas correspondientes.
 3. **Autenticación Stateless (JWT):** No se manejan sesiones del lado del servidor. El estado de autenticación se gestiona mediante tokens **JSON Web Tokens (JWT)** almacenados en el almacenamiento local del cliente (`localStorage`), inyectados en la cabecera HTTP `Authorization: Bearer <token>`.
 4. **Diseño Mobile-First & 100% Responsive:** Interfaz cinematográfica en modo oscuro adaptada fluidamente para smartphones, tablets y pantallas de escritorio.
 5. **Retroalimentación Visual Inmediata:** Estados de carga (*spinners*), botones deshabilitados para evitar dobles peticiones y un sistema centralizado de notificaciones flotantes (*Toasts*) ante éxitos o errores.
@@ -112,8 +112,10 @@ frontend-grupo-LOTUS/
 │   │   └── NotFoundView.jsx              # Pantalla 404 para rutas inexistentes
 │   ├── services/
 │   │   └── api.js                        # Cliente HTTP centralizado (fetch con JWT y manejo de 401)
-│   ├── App.jsx                           # Orquestador raíz de la SPA, estado global y modal
-│   ├── main.jsx                          # Punto de entrada de React 18 (createRoot en #root)
+│   ├── routes/
+│   │   └── AppRoutes.jsx                 # Mapa de URLs del frontend y vistas asociadas
+│   ├── App.jsx                           # Orquestador raíz, estado global y estructura compartida
+│   ├── main.jsx                          # Punto de entrada; configura BrowserRouter y React 18
 │   └── index.css                         # Directivas de Tailwind CSS y tipografía Plus Jakarta Sans
 ├── index.html                            # Documento HTML base con política no-referrer
 ├── package.json                          # Manifiesto de dependencias y scripts de ejecución
@@ -124,6 +126,16 @@ frontend-grupo-LOTUS/
 └── README.md                             # Documentación introductoria del repositorio
 ```
 
+### 3.1. Enrutamiento del Frontend: qué se creó y por qué
+
+Se creó `src/routes/AppRoutes.jsx` para concentrar la relación entre las URLs de la aplicación y las vistas que deben mostrarse. También contiene las funciones que traducen las rutas a la opción activa de navegación y viceversa.
+
+La aplicación utiliza **React Router** (`BrowserRouter`, `Routes` y `Route`) en lugar de mantener la navegación manual con `history.pushState` y un listener de `popstate`. `src/main.jsx` configura `BrowserRouter`; `src/App.jsx` conserva el estado global, el diseño compartido (barra lateral, encabezado y pie) y las acciones comunes; `AppRoutes.jsx` determina qué vista renderizar.
+
+La separación se organiza por responsabilidad: las rutas del frontend representan pantallas y URLs para el usuario, mientras que los servicios de `src/services/` agrupan las llamadas a la API por dominio funcional. No se creó un archivo de rutas por cada pantalla porque las vistas ya están separadas dentro de `src/views/` y un único mapa resulta suficiente para el tamaño actual de la aplicación.
+
+El cambio conserva las rutas y comportamientos existentes: `/` y `/catalogo` muestran el catálogo; `/dashboard`, `/biblioteca`, `/resenas`, `/perfil` y `/admin` muestran sus respectivas vistas; las URLs desconocidas muestran la página 404. La protección de administración, la navegación atrás/adelante del navegador y las acciones de navegación de los componentes se mantienen.
+
 ---
 
 ## 4. Descripción de Librerías y Justificación Técnica
@@ -132,6 +144,7 @@ frontend-grupo-LOTUS/
 | :--- | :---: | :---: | :--- |
 | **`react`** | `^18.3.1` | Producción | Biblioteca fundamental para la construcción de interfaces declarativas basadas en componentes. Permite el manejo de estado reactivo mediante hooks (`useState`, `useEffect`) y renderizado eficiente a través de su DOM virtual. |
 | **`react-dom`** | `^18.3.1` | Producción | Paquete de pegamento que conecta los árboles de componentes de React con el DOM nativo del navegador mediante la API moderna `createRoot`. |
+| **`react-router-dom`** | `^6.30.6` | Producción | Gestiona el enrutamiento del lado del cliente y asocia URLs con vistas, manteniendo la navegación SPA y el historial del navegador. |
 | **`lucide-react`** | `^1.16.0` | Producción | Colección de íconos vectoriales SVG limpios, accesibles y modulares. Soportan *tree-shaking* automático, evitando sobrecargar el bundle final con íconos no utilizados. |
 | **`vite`** | `^6.0.7` | Desarrollo | Herramienta de compilación ultrarrápida impulsada por Rollup y ES Modules nativos. Ofrece arranque instantáneo del servidor y reemplazo en caliente de módulos (HMR). |
 | **`@vitejs/plugin-react`** | `^4.3.4` | Desarrollo | Plugin oficial para habilitar soporte completo de JSX y Fast Refresh en Vite. |

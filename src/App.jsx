@@ -1,19 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import Sidebar from './components/layout/Sidebar';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Toast from './components/common/Toast';
-import RouteGuard from './components/common/RouteGuard';
 import AnimeDetailModal from './components/anime/AnimeDetailModal';
-
-import DashboardView from './views/DashboardView';
-import CatalogView from './views/CatalogView';
-import LibraryView from './views/LibraryView';
-import ReviewsView from './views/ReviewsView';
-import ProfileView from './views/ProfileView';
-import AdminView from './views/AdminView';
-import NotFoundView from './views/NotFoundView';
-
+import AppRoutes, { getPathForNav, resolvePathToNav } from './routes/AppRoutes';
 import { kirokuApi } from './services/api';
 
 const getInitialLibraryMap = () => {
@@ -25,22 +17,10 @@ const getInitialLibraryMap = () => {
   }
 };
 
-const resolvePathToNav = (pathname = '/') => {
-  const clean = pathname.replace(/\/+$/, '') || '/';
-  if (clean === '/' || clean === '/catalogo') return 'catalogo';
-  if (clean === '/dashboard') return 'dashboard';
-  if (clean === '/biblioteca') return 'biblioteca';
-  if (clean === '/resenas') return 'resenas';
-  if (clean === '/perfil') return 'perfil';
-  if (clean === '/admin') return 'admin';
-  return '404';
-};
-
 export default function App() {
-  const [currentPath, setCurrentPath] = useState(
-    typeof window !== 'undefined' ? window.location.pathname : '/'
-  );
-
+  const location = useLocation();
+  const navigate = useNavigate();
+  const currentPath = location.pathname;
   const activeNav = resolvePathToNav(currentPath);
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(
@@ -72,26 +52,8 @@ export default function App() {
     if (extraAnimeId) {
       setTargetReviewAnimeId(extraAnimeId);
     }
-    const routeMap = {
-      catalogo: '/catalogo',
-      dashboard: '/dashboard',
-      biblioteca: '/biblioteca',
-      resenas: '/resenas',
-      perfil: '/perfil',
-      admin: '/admin',
-    };
-    const targetUrl = routeMap[navId] || '/catalogo';
-    window.history.pushState(null, '', targetUrl);
-    setCurrentPath(targetUrl);
+    navigate(getPathForNav(navId));
   };
-
-  useEffect(() => {
-    const handlePopState = () => {
-      setCurrentPath(window.location.pathname);
-    };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
 
   const cargarBiblioteca = async () => {
     const token = localStorage.getItem('kiroku_token');
@@ -250,71 +212,27 @@ export default function App() {
         />
 
         <main className="flex-1 px-4 sm:px-6 md:px-8 py-5 md:py-7 flex flex-col max-w-7xl w-full mx-auto">
-          {activeNav === 'dashboard' && (
-            <DashboardView
-              user={user}
-              onShowToast={showToast}
-              onOpenDetail={handleOpenDetail}
-            />
-          )}
-
-          {activeNav === 'catalogo' && (
-            <CatalogView
-              libraryMap={libraryMap}
-              onAddToLibrary={handleAddToLibrary}
-              onShowToast={showToast}
-              onOpenDetail={handleOpenDetail}
-            />
-          )}
-
-          {activeNav === 'biblioteca' && (
-            <LibraryView
-              onShowToast={showToast}
-              onOpenReviewModal={(animeId) => handleNavChange('resenas', animeId)}
-              onLibraryChange={cargarBiblioteca}
-              onNavigate={handleNavChange}
-            />
-          )}
-
-          {activeNav === 'resenas' && (
-            <ReviewsView
-              user={user}
-              onShowToast={showToast}
-              initialAnimeId={targetReviewAnimeId}
-            />
-          )}
-
-          {activeNav === 'perfil' && (
-            <ProfileView
-              user={user}
-              onUserUpdate={(updated) => {
-                setUser(prev => ({ ...prev, ...updated }));
-                if (updated.avatar) {
-                  localStorage.setItem('kiroku_user_avatar', updated.avatar);
-                }
-                cargarBiblioteca();
-              }}
-              onShowToast={showToast}
-              onLogout={handleLogout}
-            />
-          )}
-
-          {activeNav === 'admin' && (
-            <RouteGuard
-              user={user}
-              requiredRole="ADMIN"
-              onRedirect={() => handleNavChange('catalogo')}
-            >
-              <AdminView onShowToast={showToast} />
-            </RouteGuard>
-          )}
-
-          {activeNav === '404' && (
-            <NotFoundView
-              pathname={currentPath}
-              onGoHome={() => handleNavChange('catalogo')}
-            />
-          )}
+          <AppRoutes
+            currentPath={currentPath}
+            user={user}
+            libraryMap={libraryMap}
+            initialAnimeId={targetReviewAnimeId}
+            onShowToast={showToast}
+            onOpenDetail={handleOpenDetail}
+            onAddToLibrary={handleAddToLibrary}
+            onOpenReviewModal={(animeId) => handleNavChange('resenas', animeId)}
+            onLibraryChange={cargarBiblioteca}
+            onNavigate={handleNavChange}
+            onUserUpdate={(updated) => {
+              setUser(prev => ({ ...prev, ...updated }));
+              if (updated.avatar) {
+                localStorage.setItem('kiroku_user_avatar', updated.avatar);
+              }
+              cargarBiblioteca();
+            }}
+            onLogout={handleLogout}
+            onGoHome={() => handleNavChange('catalogo')}
+          />
 
           {/* Footer institucional */}
           <Footer />

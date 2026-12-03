@@ -115,8 +115,18 @@ frontend-grupo-LOTUS/
 ├── src/                          # Código fuente modular de la aplicación React
 │   ├── components/               # Componentes reutilizables organizados por dominio
 │   │   ├── layout/               # Elementos estructurales (Navbar, Sidebar, Footer)
-│   │   ├── common/               # Componentes transversales (Toast, RouteGuard)
-│   │   ├── anime/                # Modales y componentes específicos de series (AnimeDetailModal)
+│   │   ├── common/               # Componentes transversales reutilizables
+│   │   │   ├── Button.jsx        # Botón compartido con variantes de color
+│   │   │   ├── Modal.jsx         # Contenedor compartido para ventanas modales
+│   │   │   ├── RatingDisplay.jsx # Muestra una calificación con su estrella
+│   │   │   ├── UserAvatar.jsx    # Avatar o iniciales con estilo para administradores
+│   │   │   ├── ErrorBanner.jsx   # Aviso visual reutilizable para errores
+│   │   │   ├── Toast.jsx         # Notificaciones visuales
+│   │   │   └── RouteGuard.jsx    # Protección de vistas privadas
+│   │   ├── anime/                # Componentes para las series
+│   │   │   ├── AnimeCard.jsx     # Tarjeta reutilizable del catálogo
+│   │   │   ├── GenreChip.jsx     # Etiqueta de género con variantes de estilo
+│   │   │   └── AnimeDetailModal.jsx # Ficha técnica y reseñas de un anime
 │   │   └── admin/                # Formularios y modales de gestión (AnimeFormModal, GenerosPatchModal)
 │   ├── views/                    # Vistas principales de la SPA (rutas de la aplicación)
 │   │   ├── CatalogView.jsx       # Catálogo oficial de animes, filtros combinados y paginador
@@ -139,6 +149,50 @@ frontend-grupo-LOTUS/
 ├── vite.config.js                # Configuración de Vite y del plugin de React
 └── README.md                     # Documentación técnica completa del proyecto
 ```
+
+### Componentes reutilizables
+
+- **`AnimeCard.jsx`** reúne la portada, los géneros, la calificación y las acciones de cada anime. El catálogo usa el mismo componente para todos sus resultados, evitando repetir ese marcado.
+- **`Button.jsx`** centraliza los colores de botones de acción compartidos mediante variantes (`primary`, `warning` y `success`).
+- **`RatingDisplay.jsx`** centraliza la estrella y el número de la calificación, incluidos sus colores. Se usa en el catálogo, la ficha del anime, los rankings, la administración y las reseñas.
+- **`Modal.jsx`** comparte la capa de fondo y el panel de los modales de anime y administración. Así se evita duplicar esa estructura sin cambiar cómo se cierra cada modal.
+- **`UserAvatar.jsx`** comparte la presentación de fotos o iniciales y el estilo de administrador en las reseñas.
+- **`ErrorBanner.jsx`** unifica el ícono y el mensaje de error en el catálogo, el perfil y la administración, conservando el estilo de cada pantalla.
+- **`GenreChip.jsx`** muestra los géneros con variantes de estilo para la tarjeta, la ficha y la tabla de administración.
+
+Se convirtieron en componentes las partes de interfaz que se repiten con un mismo propósito; no cada etiqueta `div` o `button`. Esas etiquetas siguen siendo elementos JSX normales de React.
+
+### Cómo cambiar el aspecto de los componentes centralizados
+
+Para que un cambio visual se aplique en todos los lugares que comparten un componente, edita su archivo fuente:
+
+| Componente | Archivo | Qué cambiar |
+| --- | --- | --- |
+| Estrella y calificación | [src/components/common/RatingDisplay.jsx](src/components/common/RatingDisplay.jsx) | `STAR_CLASS_NAME` cambia el color y tamaño de la estrella; `RATING_VALUE_CLASS_NAME` cambia el color del número. |
+| Botones de acción compartidos | [src/components/common/Button.jsx](src/components/common/Button.jsx) | Cambia las clases en `VARIANTS`: `primary` (violeta), `warning` (ámbar) o `success` (verde). En las vistas, usa `className` solo para tamaño y distribución. |
+| Fondo y panel de los modales | [src/components/common/Modal.jsx](src/components/common/Modal.jsx) | Edita `VARIANTS` para ajustar el panel por tipo de modal; la capa común de fondo se modifica en el `className` del contenedor exterior. |
+| Avisos de error | [src/components/common/ErrorBanner.jsx](src/components/common/ErrorBanner.jsx) | `ERROR_COLOR_CLASS_NAME` cambia el color compartido y `VARIANTS` controla el espaciado y la disposición. |
+| Etiquetas de género | [src/components/anime/GenreChip.jsx](src/components/anime/GenreChip.jsx) | `COLOR_CLASS_NAME` define la paleta común y `VARIANTS` cambia tamaño y espaciado. |
+| Avatar | [src/components/common/UserAvatar.jsx](src/components/common/UserAvatar.jsx) | Ajusta `imageStyle` y `fallbackStyle` para los colores; `imageSize` y `fallbackSize` controlan las dimensiones. |
+| Tarjeta de anime | [src/components/anime/AnimeCard.jsx](src/components/anime/AnimeCard.jsx) | Cambia la estructura o las clases de la tarjeta para actualizar todas las tarjetas que renderiza el catálogo. |
+
+### Estilos que se modifican en su contexto
+
+Estos estilos dependen del contenido o del estado particular de una pantalla. Conviene cambiarlos en su archivo, en lugar de forzarlos dentro de un componente común:
+
+| Archivo | Por qué mantiene estilos propios |
+| --- | --- |
+| [src/views/CatalogView.jsx](src/views/CatalogView.jsx) | Filtros, paginación y controles del catálogo tienen una distribución propia de esta vista. |
+| [src/views/LibraryView.jsx](src/views/LibraryView.jsx) | Las pestañas activas, el progreso dinámico y los controles de episodios dependen del estado de cada seguimiento. |
+| [src/views/DashboardView.jsx](src/views/DashboardView.jsx) | Las métricas y rankings presentan datos diferentes y usan visualizaciones específicas. |
+| [src/views/ProfileView.jsx](src/views/ProfileView.jsx) | Los formularios de acceso y perfil tienen estados y composición propios. |
+| [src/views/ReviewsView.jsx](src/views/ReviewsView.jsx) | Las reseñas y sus controles de puntuación o spoiler tienen comportamientos particulares. |
+| [src/views/AdminView.jsx](src/views/AdminView.jsx) | Las tablas, insignias de rol y acciones administrativas dependen de permisos y estados. |
+| [src/views/NotFoundView.jsx](src/views/NotFoundView.jsx) | La ilustración y composición de error 404 son únicas de esta pantalla. |
+| [src/components/anime/AnimeCard.jsx](src/components/anime/AnimeCard.jsx) | El botón cambia de aspecto según si el anime ya está en la biblioteca; esa diferencia depende del estado `isAdded`. |
+| [src/components/admin/AnimeFormModal.jsx](src/components/admin/AnimeFormModal.jsx) | Los campos del formulario de anime son específicos; solo el fondo y el panel se comparten mediante `Modal`. |
+| [src/components/admin/GenerosPatchModal.jsx](src/components/admin/GenerosPatchModal.jsx) | La selección de géneros y sus acciones son específicas de esta operación; el contenedor sí se comparte. |
+| [src/components/anime/AnimeDetailModal.jsx](src/components/anime/AnimeDetailModal.jsx) | La ficha, las reseñas y sus datos son particulares del detalle de cada anime; el contenedor sí se comparte. |
 
 ---
 

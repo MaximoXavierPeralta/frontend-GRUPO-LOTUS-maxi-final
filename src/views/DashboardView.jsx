@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { BarChart3, Clock, CheckCircle, Flame, Star, Trophy, RefreshCw } from 'lucide-react';
 import { kirokuApi } from '../services/api';
+import RatingDisplay from '../components/common/RatingDisplay';
 
 export default function DashboardView({ user, onShowToast, onOpenDetail }) {
   const [personalStats, setPersonalStats] = useState(null);
@@ -208,7 +209,10 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
                       </span>
                     </div>
                     <div className="flex items-center gap-2 text-xs">
-                      <span className="font-bold text-amber-400">{a.calificacionPromedio || 0} ★</span>
+                      <RatingDisplay
+                        value={a.calificacionPromedio}
+                        className="font-bold"
+                      />
                       <span className="text-[10px] text-slate-500">({a.totalResenas || 0} reseñas)</span>
                     </div>
                   </div>

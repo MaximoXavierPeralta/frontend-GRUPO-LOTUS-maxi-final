@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import RatingDisplay from '../components/common/RatingDisplay';
+import Button from '../components/common/Button';
 import { 
   ShieldCheck, 
   Film, 
@@ -11,7 +13,6 @@ import {
   RefreshCw, 
   Check, 
   X, 
-  AlertTriangle,
   FolderPlus,
   Search,
   Crown,
@@ -21,6 +22,8 @@ import {
 import { kirokuApi, generosService } from '../services/api';
 import AnimeFormModal from '../components/admin/AnimeFormModal';
 import GenerosPatchModal from '../components/admin/GenerosPatchModal';
+import GenreChip from '../components/anime/GenreChip';
+import ErrorBanner from '../components/common/ErrorBanner';
 
 export default function AdminView({ onShowToast }) {
   const [activeTab, setActiveTab] = useState('catalogo'); // 'catalogo' | 'generos' | 'usuarios'
@@ -369,22 +372,21 @@ export default function AdminView({ onShowToast }) {
                 placeholder="Nombre oficial (ej: Isekai, Cyberpunk, Mecha)..."
                 className="bg-[#090a10] border border-[#23273e] focus:border-amber-400 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none flex-1 min-w-[260px] transition-colors"
               />
-              <button
+              <Button
+                variant="warning"
                 type="submit"
                 disabled={creandoGenero}
-                className="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center gap-2 transition-all disabled:opacity-50 cursor-pointer shadow-md"
+                className="px-5 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 transition-all disabled:opacity-50 cursor-pointer shadow-md"
               >
                 {creandoGenero ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
                 <span>Crear Género</span>
-              </button>
+              </Button>
             </form>
 
-            {errorGenero && (
-              <div className="p-3.5 rounded-xl bg-rose-950/30 border border-rose-800/40 text-xs text-rose-300 flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 flex-shrink-0" />
-                <span>{errorGenero}</span>
-              </div>
-            )}
+            <ErrorBanner
+              message={errorGenero}
+              variant="admin"
+            />
           </div>
 
           {/* Lista de géneros con diseño editorial */}
@@ -476,7 +478,7 @@ export default function AdminView({ onShowToast }) {
         <div className="flex flex-col gap-6">
           {/* Barra de herramientas superior */}
           <div className="flex flex-wrap items-center justify-between gap-4 p-5 rounded-2xl bg-[#11131f] border border-[#1e2338]">
-            <button
+            <Button
               onClick={() => {
                 setEditingAnimeId(null);
                 setAnimeForm({
@@ -491,11 +493,11 @@ export default function AdminView({ onShowToast }) {
                 });
                 setIsAnimeModalOpen(true);
               }}
-              className="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold flex items-center gap-2 shadow-lg shadow-purple-600/25 transition-all cursor-pointer"
+              className="px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 shadow-lg transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Crear Serie</span>
-            </button>
+            </Button>
 
             {/* Ingest Assistant */}
             <form onSubmit={handleImport} className="flex items-center gap-2">
@@ -506,14 +508,15 @@ export default function AdminView({ onShowToast }) {
                 placeholder="Nombre o ID MyAnimeList..."
                 className="bg-[#090a10] border border-[#23273e] focus:border-amber-400 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none w-64 transition-colors"
               />
-              <button
+              <Button
+                variant="warning"
                 type="submit"
                 disabled={isImporting}
-                className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer shadow-sm"
+                className="px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer shadow-sm"
               >
                 {isImporting ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
                 <span>Importar MAL</span>
-              </button>
+              </Button>
             </form>
           </div>
 
@@ -567,9 +570,9 @@ export default function AdminView({ onShowToast }) {
                       <td className="px-4 py-3.5 max-w-[220px]">
                         <div className="flex flex-wrap gap-1">
                           {Array.isArray(a.generos) && a.generos.map(g => (
-                            <span key={g} className="px-2 py-0.5 rounded-md bg-[#181a2b] text-[10px] text-purple-300 border border-[#23273e]">
+                            <GenreChip key={g} variant="admin">
                               {g}
-                            </span>
+                            </GenreChip>
                           ))}
                         </div>
                       </td>
@@ -582,8 +585,10 @@ export default function AdminView({ onShowToast }) {
                         {a.estadoEmision}
                       </td>
 
-                      <td className="px-4 py-3.5 font-bold text-amber-400">
-                        {a.calificacionPromedio || 0} ★
+                      <td className="px-4 py-3.5 font-bold">
+                        <RatingDisplay
+                          value={a.calificacionPromedio}
+                        />
                       </td>
 
                       <td className="px-6 py-3.5 text-right">
@@ -689,12 +694,10 @@ export default function AdminView({ onShowToast }) {
             </button>
           </div>
 
-          {errorUsuario && (
-            <div className="p-4 rounded-xl bg-rose-950/30 border border-rose-800/40 text-xs text-rose-300 flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 flex-shrink-0" />
-              <span>{errorUsuario}</span>
-            </div>
-          )}
+          <ErrorBanner
+            message={errorUsuario}
+            variant="users"
+          />
 
           {/* Tabla de usuarios */}
           <div className="rounded-2xl bg-[#11131f] border border-[#1e2338] overflow-hidden">
